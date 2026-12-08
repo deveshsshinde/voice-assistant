@@ -170,6 +170,10 @@ const fmtDay = (date: string, withDow = false) => {
   });
 };
 
+/** "10–22 Dec" or "24 Dec – 3 Jan". */
+const fmtRange = (from: string, to: string) =>
+  from.slice(0, 7) === to.slice(0, 7) ? `${Number(from.slice(8))}–${fmtDay(to)}` : `${fmtDay(from)} – ${fmtDay(to)}`;
+
 /** One line about today from the academic calendar: closure, public holiday or exam season. */
 export function CalendarNote() {
   const { day } = useApp();
@@ -179,7 +183,7 @@ export function CalendarNote() {
     const reopen = new Date(Date.UTC(y, m - 1, d + 1)).toISOString().slice(0, 10);
     text = (
       <>
-        <strong>Trinity is closed for Christmas</strong> ({fmtDay(day.closed.from)} – {fmtDay(day.closed.to)}). Spaces
+        <strong>Trinity is closed for Christmas</strong> ({fmtRange(day.closed.from, day.closed.to)}). Spaces
         reopen on {fmtDay(reopen, true).replace(',', '')}.
       </>
     );
@@ -192,7 +196,7 @@ export function CalendarNote() {
   } else if (day.exams) {
     text = (
       <>
-        <strong>Exam season</strong> ({day.exams.label.toLowerCase()}, {fmtDay(day.exams.from)}–{fmtDay(day.exams.to)}).
+        <strong>Exam season</strong> ({day.exams.label.toLowerCase()}, {fmtRange(day.exams.from, day.exams.to)}).
         Libraries fill up early. Good luck!
       </>
     );

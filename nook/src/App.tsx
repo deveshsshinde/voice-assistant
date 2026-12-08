@@ -1,15 +1,17 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { useMediaQuery, useRoute } from './lib/hooks';
 import { useApp } from './state';
 import { IconBook, IconInfo, IconList, IconMap, IconMoon, IconSpark, IconUser, Logo } from './ui/icons';
 import { AboutView } from './views/AboutView';
 import { BooksView } from './views/BooksView';
 import { LateView } from './views/LateView';
-import { MapView } from './views/MapView';
 import { MatchView } from './views/MatchView';
 import { ProfileDialog } from './views/ProfileDialog';
 import { SpaceDetail } from './views/SpaceDetail';
 import { SpacesView } from './views/SpacesView';
+
+const MapView = lazy(() => import('./views/MapView').then((m) => ({ default: m.MapView })));
+const mapFallback = <div className="map-loading">Loading map…</div>;
 
 const TABS = [
   { id: '', label: 'Spaces', icon: IconList },
@@ -61,7 +63,12 @@ export default function App() {
   else if (tab === 'match') content = <MatchView />;
   else if (tab === 'late') content = <LateView />;
   else if (tab === 'books') content = <BooksView />;
-  else if (tab === 'map') content = <MapView />;
+  else if (tab === 'map')
+    content = (
+      <Suspense fallback={mapFallback}>
+        <MapView />
+      </Suspense>
+    );
   else content = <SpacesView />;
 
   const showMapPane = wide;
@@ -74,7 +81,7 @@ export default function App() {
           <Logo />
           <span className="brand-text">
             <span className="brand-name">nook</span>
-            <span className="brand-sub">Trinity study spaces · unofficial</span>
+            <span className="brand-sub"><span className="hide-narrow">Trinity study spaces · </span>unofficial</span>
           </span>
         </a>
         <div className="top-actions">
@@ -126,7 +133,9 @@ export default function App() {
 
       {showMapPane && (
         <aside className="map-pane" aria-label="Map">
-          <MapView selected={isDetail ? arg : undefined} onSelect={onSelect} />
+          <Suspense fallback={mapFallback}>
+            <MapView selected={isDetail ? arg : undefined} onSelect={onSelect} />
+          </Suspense>
         </aside>
       )}
 
