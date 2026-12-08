@@ -3,6 +3,7 @@ import { CALENDAR_SOURCE } from '../data/calendar';
 import { CATEGORY_LABEL, NOISE_HELP, NOISE_LABEL, type Space } from '../data/types';
 import type { Status } from '../hours/status';
 import { fmtDistance, walkMinutes } from '../lib/geo';
+import { isDark } from '../lib/sun';
 import { useApp } from '../state';
 import { IconHeart } from './icons';
 
@@ -100,7 +101,7 @@ export function CategoryGlyph({ space }: { space: Space }) {
 }
 
 export function SpaceCard({ space, extra }: { space: Space; extra?: ReactNode }) {
-  const { statusOf, distanceTo, hours } = useApp();
+  const { statusOf, distanceTo, hours, now } = useApp();
   const status = statusOf(space);
   const notice = space.hours.kind === 'library' && !!hours.schedules[space.hours.key]?.notices?.length;
   const dist = distanceTo(space);
@@ -119,6 +120,7 @@ export function SpaceCard({ space, extra }: { space: Space; extra?: ReactNode })
         <div className="card-tags">
           <span className="muted small">{CATEGORY_LABEL[space.category]}</span>
           {notice && <Tag tone="warn">Library notice</Tag>}
+          {space.category === 'outdoor' && status.state === 'open' && isDark(now) && <Tag tone="muted">Dark now</Tag>}
           {space.bookable && <Tag tone="accent">Bookable</Tag>}
           {space.access === 'postgrad' && <Tag tone="warn">Postgrads</Tag>}
           {space.access === 'disability' && <Tag tone="warn">DS-registered</Tag>}

@@ -165,3 +165,23 @@ describe('last entry', () => {
     expect(af(SPACE_BY_ID['boland-reading-rooms'], { ...E, openNow: true }, boland)).toBe(false);
   });
 });
+
+describe('sun', () => {
+  it('matches published Dublin sunrise/sunset times within 5 minutes', async () => {
+    const { sunTimes, isDark } = await import('./sun');
+    const near = (d: Date, hhmmUtc: string) => {
+      const [h, m] = hhmmUtc.split(':').map(Number);
+      return Math.abs(d.getUTCHours() * 60 + d.getUTCMinutes() - (h * 60 + m)) <= 5;
+    };
+    // Winter solstice: sunrise ~08:39, sunset ~16:08 (GMT).
+    const w = sunTimes(new Date('2026-12-21T12:00:00Z'));
+    expect(near(w.rise, '08:39')).toBe(true);
+    expect(near(w.set, '16:08')).toBe(true);
+    // Summer solstice: sunrise ~04:57, sunset ~21:57 Irish summer time = 03:57 / 20:57 UTC.
+    const s = sunTimes(new Date('2027-06-21T12:00:00Z'));
+    expect(near(s.rise, '03:57')).toBe(true);
+    expect(near(s.set, '20:57')).toBe(true);
+    expect(isDark(new Date('2026-12-08T21:50:00Z'))).toBe(true);
+    expect(isDark(new Date('2026-12-08T12:00:00Z'))).toBe(false);
+  });
+});

@@ -11,7 +11,7 @@ export function LateView() {
   const usable = SPACES.filter((s) => canUse(s, profile));
   const allNight = usable.filter((s) => s.hours.kind === 'library' && (s.hours.key === 'kinsella' || s.hours.key === 'reading1937'));
   const lateTonight = usable
-    .filter((s) => !allNight.includes(s))
+    .filter((s) => !allNight.includes(s) && s.category !== 'outdoor')
     .filter((s) => {
       const st = statusOf(s);
       return canEnterNow(st) && st.closesAt !== undefined && (st.closesAt % 1440 >= 21 * 60 || st.closesAt % 1440 < 360);

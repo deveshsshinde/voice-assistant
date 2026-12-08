@@ -140,7 +140,7 @@ const NOISE_WORD: Record<Noise, string> = { silent: 'Silent', quiet: 'Quiet', ch
  * Score a space against quiz answers. Returns null when the space is ruled out
  * (not allowed for this person, or a hard requirement is not met).
  */
-export function scoreSpace(space: Space, a: QuizAnswers, status: Status, profile: Profile): Scored | null {
+export function scoreSpace(space: Space, a: QuizAnswers, status: Status, profile: Profile, dark = false): Scored | null {
   if (!canUse(space, profile)) return null;
   const reasons: string[] = [];
   const warnings: string[] = [];
@@ -234,6 +234,12 @@ export function scoreSpace(space: Space, a: QuizAnswers, status: Status, profile
     }
   }
 
+  if (dark && space.category === 'outdoor') {
+    score -= 4;
+    warnings.push('It’s dark outside');
+    const i = reasons.indexOf('Fresh air and a change of scene');
+    if (i >= 0) reasons.splice(i, 1);
+  }
   if (space.access === 'postgrad') reasons.push('Postgraduate-only, so usually fewer people');
   return { space, score, reasons: [...new Set(reasons)].slice(0, 3), warnings };
 }
@@ -244,9 +250,10 @@ export function rankQuiz(
   statusOf: (s: Space) => Status,
   profile: Profile,
   limit = 5,
+  dark = false,
 ): Scored[] {
   return spaces
-    .map((s) => scoreSpace(s, a, statusOf(s), profile))
+    .map((s) => scoreSpace(s, a, statusOf(s), profile, dark))
     .filter((x): x is Scored => !!x)
     .sort((x, y) => y.score - x.score || x.space.name.localeCompare(y.space.name))
     .slice(0, limit);

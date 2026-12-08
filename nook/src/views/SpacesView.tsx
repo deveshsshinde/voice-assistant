@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { SPACES } from '../data/spaces';
 import type { Noise } from '../data/types';
 import { useStored } from '../lib/hooks';
+import { isDark } from '../lib/sun';
 import { applyFilters, canEnterNow, canUse, defaultRank, EMPTY_FILTERS, nameScore, NEED_LABEL, type Filters, type Need } from '../lib/match';
 import { useApp } from '../state';
 import { CalendarNote, Chip, EmptyState, SpaceCard } from '../ui/components';
@@ -19,7 +20,8 @@ const CAMPUSES = ['Main campus', 'East end', "St James's", 'City centre'];
 type Sort = 'best' | 'near' | 'late';
 
 export function SpacesView() {
-  const { statusOf, profile, favs, geo, askGeo, distanceTo } = useApp();
+  const { statusOf, profile, favs, geo, askGeo, distanceTo, now } = useApp();
+  const dark = isDark(now);
   const [f, setF] = useStored<Filters>('nook.filters', EMPTY_FILTERS);
   const [onlySaved, setOnlySaved] = useStored('nook.onlySaved', false);
   const [sort, setSort] = useStored<Sort>('nook.sort', 'best');
@@ -46,11 +48,15 @@ export function SpacesView() {
         const cb = b.status.state === 'open' ? b.status.closesAt ?? 0 : -1;
         return cb - ca || defaultRank(a, b);
       });
-    else rows.sort(defaultRank);
+    else {
+      rows.sort(defaultRank);
+      // Nobody studies on a park bench in the dark: outdoor spaces go last after sunset.
+      if (dark) rows.sort((a, b) => Number(a.space.category === 'outdoor') - Number(b.space.category === 'outdoor'));
+    }
     // While searching, spaces whose name matches come first (stable sort keeps the order above).
     if (f.q.trim()) rows.sort((a, b) => nameScore(b.space, f.q) - nameScore(a.space, f.q));
     return rows;
-  }, [allowed, f, onlySaved, favs, sort, geo.status, statusOf, distanceTo]);
+  }, [allowed, f, onlySaved, favs, sort, geo.status, statusOf, distanceTo, dark]);
 
   // "Open" here means you can walk in now: spaces past their last-entry time don't count.
   const openCount = allowed.filter((s) => canEnterNow(statusOf(s))).length;

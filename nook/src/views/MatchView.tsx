@@ -1,3 +1,4 @@
+import { isDark } from '../lib/sun';
 import { useState } from 'react';
 import { SPACES } from '../data/spaces';
 import { rankQuiz, type Need, type NoisePref, type QuizAnswers, type Task, type When } from '../lib/match';
@@ -60,14 +61,14 @@ function Choice<T extends string>({
 }
 
 export function MatchView() {
-  const { statusOf, profile } = useApp();
+  const { statusOf, profile, now } = useApp();
   const [task, setTask] = useState<Task | null>(null);
   const [noise, setNoise] = useState<NoisePref | null>(null);
   const [needs, setNeeds] = useState<Need[]>([]);
   const [when, setWhen] = useState<When | null>(null);
   const ready = task && noise && when;
   const answers: QuizAnswers | null = ready ? { task, noise, needs, when } : null;
-  const results = answers ? rankQuiz(SPACES, answers, statusOf, profile, 5) : [];
+  const results = answers ? rankQuiz(SPACES, answers, statusOf, profile, 5, isDark(now)) : [];
   const reset = () => {
     setTask(null);
     setNoise(null);
