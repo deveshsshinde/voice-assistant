@@ -1,5 +1,5 @@
 /* Nook service worker: the app works offline with the last hours it saw. */
-const VERSION = 'nook-v1';
+const VERSION = 'nook-v2';
 const SHELL = ['/', '/index.html', '/favicon.svg', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png'];
 
 self.addEventListener('install', (e) => {

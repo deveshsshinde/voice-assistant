@@ -6,6 +6,7 @@ import { fmtDistance, walkMinutes } from '../lib/geo';
 import { isDark } from '../lib/sun';
 import { useApp } from '../state';
 import { IconHeart } from './icons';
+import { BusyTag } from './busy';
 
 export function StatusPill({ status, compact = false }: { status: Status; compact?: boolean }) {
   const tone =
@@ -119,6 +120,7 @@ export function SpaceCard({ space, extra }: { space: Space; extra?: ReactNode })
         </div>
         <div className="card-tags">
           <span className="muted small">{CATEGORY_LABEL[space.category]}</span>
+          <BusyTag spaceId={space.id} />
           {notice && <Tag tone="warn">Library notice</Tag>}
           {space.category === 'outdoor' && status.state === 'open' && isDark(now) && <Tag tone="muted">Dark now</Tag>}
           {space.bookable && <Tag tone="accent">Bookable</Tag>}

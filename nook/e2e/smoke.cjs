@@ -184,10 +184,75 @@ async function waitForServer() {
       await ctx.close();
     });
 
+    await step('space detail: 3D floor plan, 360° tour and campus map links', async () => {
+      const p = await open('#/space/lecky-reading-room');
+      await p.locator('.explore').waitFor();
+      assert.ok(await p.locator('.explore a[href*="wagnerguide.com/c/trinitycollegedublin/leckylibrary"]').count());
+      assert.ok(await p.locator('.explore a[href*="app.cloudpano.com/tours/"]').count());
+      assert.ok(await p.locator('.explore a[href*="tcd.ie/Maps/map.php?b="]').count());
+      await done(p);
+    });
+
+    await step('busyness: a report from the space page shows up on its card', async () => {
+      const p = await open('?now=2026-12-08T15:10#/space/boland-reading-rooms');
+      await p.locator('.busy-panel').waitFor();
+      await p.getByRole('button', { name: 'Busy, a few seats' }).click();
+      await p.locator('.busy-ok').waitFor();
+      assert.match(await p.textContent('.busy-now'), /Busy, a few seats/);
+      assert.equal(await p.locator('.busy-btn').count(), 0, 'buttons hidden after reporting');
+      await p.goto(BASE + '?now=2026-12-08T15:10#/');
+      await p.locator('.card:has-text("Eavan Boland Library: reading rooms") .tag:has-text("Busy")').waitFor();
+      // The server refuses a second report from the same connection within 10 minutes.
+      const status = await p.evaluate(async () =>
+        (await fetch('/api/reports', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ spaceId: 'boland-reading-rooms', level: 'full' }) })).status,
+      );
+      assert.equal(status, 429);
+      await done(p);
+    });
+
+    await step('busyness is hidden when there is no API (static hosting)', async () => {
+      const ctx = await browser.newContext();
+      const p = await ctx.newPage();
+      await p.route('**/api/busyness', (r) => r.fulfill({ status: 404, contentType: 'text/html', body: 'Not found' }));
+      await p.goto(BASE + '#/space/kinsella-hall');
+      await p.locator('h1#space-title').waitFor();
+      await p.waitForTimeout(800);
+      assert.equal(await p.locator('.busy-panel').count(), 0);
+      await ctx.close();
+    });
+
+    await step('cool spots: list, booking filter and Book of Kells booking steps', async () => {
+      const p = await open('#/cool');
+      await p.locator('.spot-card').first().waitFor();
+      const all = await p.locator('.spot-card').count();
+      assert.ok(all >= 10, `${all} spots`);
+      await p.click('button.chip:has-text("Needs booking")');
+      const booked = await p.locator('.spot-card').count();
+      assert.ok(booked > 0 && booked < all, `${booked} of ${all}`);
+      await p.goto(BASE + '#/cool/book-of-kells');
+      await p.locator('.booking-panel').waitFor();
+      assert.ok((await p.locator('.booking-panel ol.steps li').count()) >= 3);
+      assert.ok(await p.locator('.booking-panel a[href*="visittrinity.ie"]').count());
+      await done(p);
+    });
+
+    await step('mobile cool spots: six-tab bottom bar fits, no sideways scroll', async () => {
+      const p = await open('#/cool', { mobile: true });
+      await p.locator('.spot-card').first().waitFor();
+      assert.equal(await p.locator('.bottom-nav a, .bottom-nav button').count(), 6);
+      const [inner, scroll] = await p.evaluate(() => [innerWidth, document.documentElement.scrollWidth]);
+      assert.equal(inner, scroll, 'page wider than the phone');
+      await p.goto(BASE + '#/cool/sport-centre');
+      await p.locator('.booking-panel').waitFor();
+      const [i2, s2] = await p.evaluate(() => [innerWidth, document.documentElement.scrollWidth]);
+      assert.equal(i2, s2, 'detail page wider than the phone');
+      await done(p);
+    });
+
     await step('dark mode follows the device setting', async () => {
       const p = await open('#/', { dark: true });
       const bg = await p.evaluate(() => getComputedStyle(document.body).backgroundColor);
-      assert.equal(bg, 'rgb(16, 21, 29)');
+      assert.equal(bg, 'rgb(10, 19, 34)'); // Trinity dark navy #0a1322
       await done(p);
     });
 

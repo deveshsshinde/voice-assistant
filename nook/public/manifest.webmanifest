@@ -3,8 +3,8 @@
   "short_name": "Nook",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f7f4ee",
-  "theme_color": "#1b2a41",
+  "background_color": "#eff0f1",
+  "theme_color": "#0569b9",
   "icons": [
     {
       "src": "/favicon.svg",

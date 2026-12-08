@@ -9,9 +9,12 @@
     "preview": "vite preview",
     "test": "vitest run",
     "fetch-hours": "node --experimental-strip-types scripts/fetch-hours.ts",
-    "e2e": "npm run build && node e2e/smoke.cjs"
+    "e2e": "npm run build && node e2e/smoke.cjs",
+    "build:vercel": "npm run build && node scripts/build-vercel.mjs",
+    "typecheck": "tsc --noEmit -p . && tsc --noEmit -p tsconfig.server.json"
   },
   "dependencies": {
+    "@vercel/blob": "^2.9.0",
     "leaflet": "1.9",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"

@@ -1,3 +1,4 @@
+import { exploreFor, EXPLORE_SOURCE } from '../data/explore';
 import { SPACE_BY_ID } from '../data/spaces';
 import { CATEGORY_LABEL, FOOD_LABEL, NOISE_HELP, type Space } from '../data/types';
 import { weekRows } from '../hours/status';
@@ -5,8 +6,9 @@ import { LIBRARY_PAGES } from '../hours/parse';
 import { directionsUrl, fmtDistance, walkMinutes, BUILDINGS } from '../lib/geo';
 import { canUse } from '../lib/match';
 import { useApp } from '../state';
+import { BusyPanel } from '../ui/busy';
 import { CategoryGlyph, EmptyState, FavButton, NoiseBadge, ShareButton, StatusPill, Tag } from '../ui/components';
-import { IconBack, IconCalendar, IconCheck, IconClock, IconExternal, IconInfo, IconPin, IconX } from '../ui/icons';
+import { Icon360, IconBack, IconCalendar, IconCheck, IconClock, IconCube, IconExternal, IconInfo, IconMap, IconPin, IconX } from '../ui/icons';
 
 function Fact({ ok, children }: { ok: boolean | null; children: React.ReactNode }) {
   return (
@@ -74,6 +76,7 @@ export function SpaceDetail({ id, onBack }: { id: string; onBack: () => void }) 
   const building = BUILDINGS[space.building];
   const restricted = !canUse(space, profile);
   const libKey = space.hours.kind === 'library' ? space.hours.key : null;
+  const explore = exploreFor(space);
 
   return (
     <article className="view detail" aria-labelledby="space-title">
@@ -142,6 +145,55 @@ export function SpaceDetail({ id, onBack }: { id: string; onBack: () => void }) 
           </a>
         )}
       </div>
+
+      <BusyPanel space={space} status={status} />
+
+      <section className="panel explore" aria-labelledby="explore-title">
+        <h2 id="explore-title">
+          <IconCube size={18} /> Look around before you go
+        </h2>
+        <ul className="explore-links">
+          {explore.plan3d && (
+            <li>
+              <a href={explore.plan3d.url} target="_blank" rel="noreferrer">
+                <IconCube size={20} />
+                <span>
+                  <strong>3D floor plan</strong>
+                  <span className="muted small">{explore.plan3d.label}: browse floors by collection, service and sensory space</span>
+                </span>
+              </a>
+            </li>
+          )}
+          {explore.tour360 && (
+            <li>
+              <a href={explore.tour360.url} target="_blank" rel="noreferrer">
+                <Icon360 size={20} />
+                <span>
+                  <strong>360° virtual tour</strong>
+                  <span className="muted small">Walk through the {explore.tour360.label}, including step-free routes</span>
+                </span>
+              </a>
+            </li>
+          )}
+          <li>
+            <a href={explore.campusMap} target="_blank" rel="noreferrer">
+              <IconMap size={20} />
+              <span>
+                <strong>Trinity campus map</strong>
+                <span className="muted small">{building?.name ?? 'This building'} on Trinity’s official map, with building hours and access</span>
+              </span>
+            </a>
+          </li>
+        </ul>
+        {(explore.plan3d || explore.tour360) && (
+          <p className="muted small">
+            3D plans and tours are made by the Library.{' '}
+            <a href={EXPLORE_SOURCE} target="_blank" rel="noreferrer">
+              About them
+            </a>
+          </p>
+        )}
+      </section>
 
       <section className="panel">
         <h2>

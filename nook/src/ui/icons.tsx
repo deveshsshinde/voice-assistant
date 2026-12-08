@@ -31,12 +31,15 @@ export const IconLocate = (p: P) => (<svg {...base(p)}><circle cx="12" cy="12" r
 export const IconX = (p: P) => (<svg {...base(p)}><path d="M6 6l12 12M18 6 6 18" /></svg>);
 export const IconCheck = (p: P) => (<svg {...base(p)}><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>);
 export const IconCalendar = (p: P) => (<svg {...base(p)}><rect x="3.5" y="5" width="17" height="15" rx="2" /><path d="M3.5 10h17M8 3v4M16 3v4" /></svg>);
+export const IconCube = (p: P) => (<svg {...base(p)}><path d="M12 3 4 7.5v9L12 21l8-4.5v-9z" /><path d="m4 7.5 8 4.5 8-4.5M12 12v9" /></svg>);
+export const Icon360 = (p: P) => (<svg {...base(p)}><ellipse cx="12" cy="12" rx="9" ry="4.5" /><path d="M12 7.5V3l2 2M12 3l-2 2" /></svg>);
+export const IconStar = (p: P) => (<svg {...base(p)}><path d="m12 3.5 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" /></svg>);
 export const IconDoor = (p: P) => (<svg {...base(p)}><path d="M5 21V4a1 1 0 0 1 1-1h9l3 2v16" /><path d="M3 21h18M12 12.5v.5" /></svg>);
 
 /** Brand mark: a desk lamp glowing over an open book. */
 export const Logo = ({ size = 30 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden>
-    <circle cx="16" cy="16" r="16" fill="#f7f1e3" />
+    <circle cx="16" cy="16" r="16" fill="#ffffff" />
     <path d="M9 22.5c2.4-1.3 4.7-1.3 7 0 2.3-1.3 4.6-1.3 7 0" stroke="var(--ink)" strokeWidth="1.8" fill="none" strokeLinecap="round" />
     <path d="M16 22.5V14" stroke="var(--ink)" strokeWidth="1.4" opacity=".55" />
     <path d="M11.5 12.5 16 7l4.5 5.5z" fill="var(--lamp)" />

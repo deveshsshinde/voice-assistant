@@ -19,6 +19,13 @@ export type HoursSpec =
       sourceLabel: string;
       sourceUrl: string;
       note?: string;
+      /** Published one-off days (YYYY-MM-DD → "10:00-17:30", "closed", or several ranges joined by commas). */
+      exceptions?: Record<string, string>;
+      /**
+       * The venue publishes its own holiday hours, so Trinity's College closure days don't override
+       * the weekly hours (e.g. the Sport Centre opens on some days while the College is closed).
+       */
+      ownHolidayHours?: boolean;
     }
   | { kind: 'unknown'; note: string };
 
@@ -112,6 +119,15 @@ function planDays(spec: HoursSpec, schedules: Record<string, LibrarySchedule | u
     const collegeClosed = info.closed ? { label: info.closed.label, reopens: dayAfter(info.closed.to) } : undefined;
     const holiday = info.holiday;
     if (spec.kind === 'weekly') {
+      const exc = spec.exceptions?.[date];
+      if (exc !== undefined) {
+        out.push({ date, known: true, intervals: /^closed$/i.test(exc.trim()) ? [] : parseRanges(exc), holiday });
+        continue;
+      }
+      if (spec.ownHolidayHours) {
+        out.push({ date, known: true, intervals: spec.week[wd] ?? [], holiday });
+        continue;
+      }
       // Trinity's listed building hours are term-time hours: they do not apply when the College is
       // closed, and may not apply on public holidays.
       if (collegeClosed) out.push({ date, known: true, intervals: [], collegeClosed, holiday });
@@ -399,6 +415,16 @@ export function weekRows(
   });
 }
 
+/** "09:00-13:00, 14:00-17:30" → minute intervals. "24:00" is allowed as an end time. */
+export function parseRanges(s: string): Interval[] {
+  return s.split(',').map((r) => {
+    const [a, b] = r.trim().split('-');
+    const [ah, am] = a.split(':').map(Number);
+    const [bh, bm] = b.split(':').map(Number);
+    return [ah * 60 + am, bh * 60 + bm] as Interval;
+  });
+}
+
 /** Build a weekly spec helper: same hours for given weekdays (Monday = 0). */
 export function week(spec: Partial<Record<0 | 1 | 2 | 3 | 4 | 5 | 6, string>>): Interval[][] {
   const out: Interval[][] = [];
@@ -406,16 +432,7 @@ export function week(spec: Partial<Record<0 | 1 | 2 | 3 | 4 | 5 | 6, string>>): 
     const s = spec[i];
     if (!s) out.push([]);
     else if (s === '24h') out.push([[0, 1440]]);
-    else {
-      out.push(
-        s.split(',').map((r) => {
-          const [a, b] = r.trim().split('-');
-          const [ah, am] = a.split(':').map(Number);
-          const [bh, bm] = b.split(':').map(Number);
-          return [ah * 60 + am, bh * 60 + bm] as Interval;
-        }),
-      );
-    }
+    else out.push(parseRanges(s));
     if (i === 6) break;
   }
   return out;

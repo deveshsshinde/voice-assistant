@@ -1,11 +1,13 @@
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { useEffect, useRef, useState } from 'react';
+import { COOL_SPOTS, SPOT_KIND_LABEL, type CoolSpot } from '../data/coolspots';
 import { SPACES } from '../data/spaces';
 import type { Space } from '../data/types';
 import { coordsOf } from '../lib/geo';
 import { canUse } from '../lib/match';
 import { useApp } from '../state';
+import { computeStatus } from '../hours/status';
 import { StatusPill } from '../ui/components';
 
 // Everything except St James’s, fitted to every space there so no pin starts off-screen.
@@ -25,14 +27,41 @@ const GLYPH: Record<Space['category'], string> = {
   respite: '🛋️',
 };
 
+const SPOT_GLYPH: Record<CoolSpot['kind'], string> = {
+  heritage: '🏛️',
+  art: '🎨',
+  social: '🍻',
+  outdoor: '🌿',
+  sport: '🏊',
+  nature: '🌱',
+  talks: '🎤',
+  booking: '📅',
+};
+// Cool spots on the main campus (the Botanic Garden in Dartry is off this map's default view).
+const ON_CAMPUS_SPOTS = COOL_SPOTS.filter((s) => s.campus === 'Main campus');
+
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 
-export function MapView({ selected, onSelect, compact }: { selected?: string; onSelect?: (id: string) => void; compact?: boolean }) {
+export function MapView({
+  selected,
+  selectedSpot,
+  showSpots = false,
+  onSelect,
+  compact,
+}: {
+  selected?: string;
+  selectedSpot?: string;
+  showSpots?: boolean;
+  onSelect?: (id: string) => void;
+  compact?: boolean;
+}) {
   const el = useRef<HTMLDivElement>(null);
   const map = useRef<L.Map | null>(null);
   const layer = useRef<L.LayerGroup | null>(null);
   const meLayer = useRef<L.LayerGroup | null>(null);
-  const { statusOf, profile, geo, askGeo } = useApp();
+  const { statusOf, profile, geo, askGeo, hours, now } = useApp();
+  const [spotsOn, setSpotsOn] = useState(showSpots);
+  useEffect(() => setSpotsOn(showSpots || !!selectedSpot), [showSpots, selectedSpot]);
   const [peek, setPeek] = useState<{ spaces: Space[]; sameSpot: boolean } | null>(null);
   const [zoom, setZoom] = useState(0);
   const [noTiles, setNoTiles] = useState(false);
@@ -76,6 +105,26 @@ export function MapView({ selected, onSelect, compact }: { selected?: string; on
     const m = map.current;
     if (!lg || !m || !zoom) return;
     lg.clearLayers();
+    if (spotsOn) {
+      for (const sp of ON_CAMPUS_SPOTS) {
+        const st = computeStatus(sp.hours, hours.schedules, now);
+        const tone = sp.hours.kind === 'unknown' ? 'unknown' : st.state === 'open' ? (st.closingSoon ? 'soon' : 'open') : st.state;
+        const isSel = sp.id === selectedSpot;
+        const icon = L.divIcon({
+          className: '',
+          html: `<span class="marker spot m-${tone}${isSel ? ' sel' : ''}">${SPOT_GLYPH[sp.kind]}</span>`,
+          iconSize: [34, 34],
+          iconAnchor: [17, 17],
+        });
+        const label = `${sp.name} (${SPOT_KIND_LABEL[sp.kind]})`;
+        L.marker(sp.coords, { icon, title: esc(label), alt: label, riseOnHover: true, keyboard: true, zIndexOffset: isSel ? 1000 : 0 })
+          .on('click', () => {
+            window.location.hash = `#/cool/${sp.id}`;
+          })
+          .addTo(lg);
+      }
+      return;
+    }
     type Group = { pos: [number, number]; px: L.Point; spaces: Space[]; spots: number };
     const byLoc = new Map<string, Group>();
     for (const s of SPACES) {
@@ -126,7 +175,7 @@ export function MapView({ selected, onSelect, compact }: { selected?: string; on
       });
       mk.addTo(lg);
     }
-  }, [statusOf, profile, selected, onSelect, zoom]);
+  }, [statusOf, profile, selected, onSelect, zoom, spotsOn, selectedSpot, hours, now]);
 
   // Escape closes the peek card; focus moves into it when it opens.
   useEffect(() => {
@@ -146,6 +195,12 @@ export function MapView({ selected, onSelect, compact }: { selected?: string; on
   }, [selected]);
 
   useEffect(() => {
+    if (!selectedSpot || !map.current) return;
+    const sp = COOL_SPOTS.find((x) => x.id === selectedSpot);
+    if (sp) map.current.flyTo(sp.coords, sp.campus === 'Main campus' ? Math.max(map.current.getZoom(), 17) : 15, { duration: 0.6 });
+  }, [selectedSpot]);
+
+  useEffect(() => {
     const lg = meLayer.current;
     if (!lg) return;
     lg.clearLayers();
@@ -156,10 +211,13 @@ export function MapView({ selected, onSelect, compact }: { selected?: string; on
 
   return (
     <div className={`map-wrap ${compact ? 'compact' : ''}`}>
-      <div ref={el} className="map" role="region" aria-label="Map of study spaces at Trinity" />
+      <div ref={el} className="map" role="region" aria-label={spotsOn ? 'Map of cool spots at Trinity' : 'Map of study spaces at Trinity'} />
       <div className="map-controls">
         <button type="button" className="map-btn" onClick={() => map.current?.fitBounds(MAIN_CAMPUS, FIT)}>
           Main campus
+        </button>
+        <button type="button" className={`map-btn ${spotsOn ? 'on' : ''}`} aria-pressed={spotsOn} onClick={() => (setPeek(null), setSpotsOn(!spotsOn))}>
+          ★ Cool spots
         </button>
         <button type="button" className="map-btn" onClick={() => map.current?.flyTo(ST_JAMES, 16)}>
           St James’s

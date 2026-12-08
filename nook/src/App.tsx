@@ -1,7 +1,8 @@
 import { Component, lazy, Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useMediaQuery, useRoute } from './lib/hooks';
 import { useApp } from './state';
-import { IconBook, IconInfo, IconList, IconMap, IconMoon, IconSpark, IconUser, Logo } from './ui/icons';
+import { IconBook, IconInfo, IconList, IconMap, IconMoon, IconSpark, IconStar, IconUser, Logo } from './ui/icons';
+import { CoolSpotDetail, CoolSpotsView } from './views/CoolSpotsView';
 import { AboutView } from './views/AboutView';
 import { BooksView } from './views/BooksView';
 import { LateView } from './views/LateView';
@@ -34,6 +35,7 @@ const TABS = [
   { id: 'map', label: 'Map', icon: IconMap, mobileOnly: true },
   { id: 'match', label: 'Find my spot', short: 'Match', icon: IconSpark },
   { id: 'late', label: 'Late night', short: 'Late', icon: IconMoon },
+  { id: 'cool', label: 'Cool spots', short: 'Cool', icon: IconStar },
   { id: 'books', label: 'Books', icon: IconBook },
 ] as const;
 
@@ -57,8 +59,9 @@ export default function App() {
 
   const [head, arg] = route;
   const page = head ?? '';
-  const isDetail = page === 'space' && !!arg;
-  const tab = isDetail ? lastList.current : page === 'map' && wide ? '' : page;
+  const isSpot = page === 'cool' && !!arg;
+  const isDetail = (page === 'space' && !!arg) || isSpot;
+  const tab = isSpot ? 'cool' : isDetail ? lastList.current : page === 'map' && wide ? '' : page;
   if (!isDetail && page !== 'about') lastList.current = tab;
 
   const routeKey = `${page}/${arg ?? ''}`;
@@ -91,11 +94,13 @@ export default function App() {
   const onSelect = useCallback((id: string) => wide && go(`space/${id}`), [wide, go]);
 
   let content: JSX.Element;
-  if (isDetail) content = <SpaceDetail id={arg} onBack={back} />;
+  if (isSpot) content = <CoolSpotDetail id={arg} onBack={back} />;
+  else if (isDetail) content = <SpaceDetail id={arg} onBack={back} />;
   else if (page === 'about') content = <AboutView />;
   else if (tab === 'match') content = <MatchView />;
   else if (tab === 'late') content = <LateView />;
   else if (tab === 'books') content = <BooksView />;
+  else if (tab === 'cool') content = <CoolSpotsView />;
   else if (tab === 'map')
     content = (
       <MapBoundary>
@@ -151,7 +156,7 @@ export default function App() {
       )}
 
       <main ref={mainRef} className="main" id="main" tabIndex={-1}>
-        {!profileSet && !isDetail && page !== 'about' && !mobileMap && (
+        {!profileSet && !isDetail && page !== 'about' && tab !== 'cool' && !mobileMap && (
           <div className="banner">
             <span>Postgrad, or registered with the Disability Service? Unlock the spaces only you can use.</span>
             <button type="button" className="btn small" onClick={() => setProfileOpen(true)}>
@@ -173,7 +178,7 @@ export default function App() {
         <aside className="map-pane" aria-label="Map">
           <MapBoundary>
             <Suspense fallback={mapFallback}>
-              <MapView selected={isDetail ? arg : undefined} onSelect={onSelect} />
+              <MapView selected={isDetail && !isSpot ? arg : undefined} selectedSpot={isSpot ? arg : undefined} showSpots={tab === 'cool'} onSelect={onSelect} />
             </Suspense>
           </MapBoundary>
         </aside>
