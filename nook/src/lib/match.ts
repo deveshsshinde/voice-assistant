@@ -191,12 +191,19 @@ export function scoreSpace(space: Space, a: QuizAnswers, status: Status, profile
     }
   } else if (a.when === 'allnight') {
     if (!is24) return null;
-    score += 5;
-    if (status.state === 'open') reasons.push('Open 24 hours');
-    else warnings.push(status.label);
+    if (status.state === 'open') {
+      score += 5;
+      reasons.push('Open 24 hours');
+    } else {
+      score += 1;
+      warnings.push(status.label);
+    }
   } else {
     // Late evening (after 22:00).
-    if (is24) {
+    if (is24 && status.state === 'closed') {
+      score -= 2;
+      warnings.push(status.label);
+    } else if (is24) {
       score += 4;
       reasons.push('Open 24 hours in term');
     } else if (status.state === 'open' && status.closesAt !== undefined && (status.closesAt % 1440 >= 22 * 60 + 30 || status.closesAt % 1440 < 360)) {

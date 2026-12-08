@@ -4,7 +4,7 @@ import type { Noise } from '../data/types';
 import { useStored } from '../lib/hooks';
 import { applyFilters, canUse, defaultRank, EMPTY_FILTERS, NEED_LABEL, type Filters, type Need } from '../lib/match';
 import { useApp } from '../state';
-import { Chip, EmptyState, SpaceCard } from '../ui/components';
+import { CalendarNote, Chip, EmptyState, SpaceCard } from '../ui/components';
 import { IconLocate, IconSearch, IconX } from '../ui/icons';
 
 const NOISES: [Noise, string][] = [
@@ -60,6 +60,7 @@ export function SpacesView() {
         <h1>
           <span className="big">{openCount}</span> of {allowed.length} study spaces are open
         </h1>
+        <CalendarNote />
       </div>
 
       <div className="searchbar">

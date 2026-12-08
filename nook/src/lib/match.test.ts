@@ -109,3 +109,33 @@ describe('gates', () => {
     expect(gateState(g, at('2026-12-13T19:30')).mode).toBe('swipe');
   });
 });
+
+describe('calendar', () => {
+  it('computes Irish public holidays, matching Trinity’s 2026/27 calendar', async () => {
+    const { publicHolidays, easterSunday } = await import('../data/calendar');
+    expect(easterSunday(2027)).toEqual([3, 28]);
+    expect(easterSunday(2026)).toEqual([4, 5]);
+    const h26 = publicHolidays(2026);
+    const h27 = publicHolidays(2027);
+    // Dates marked "Public Holiday" in the academic year structure 2026/27.
+    expect(h26.get('2026-10-26')).toBe('October bank holiday');
+    expect(h27.get('2027-02-01')).toBe('St Brigid’s Day');
+    expect(h27.get('2027-03-17')).toBe('St Patrick’s Day');
+    expect(h27.get('2027-03-29')).toBe('Easter Monday');
+    expect(h27.get('2027-05-03')).toBe('May bank holiday');
+    expect(h27.get('2027-06-07')).toBe('June bank holiday');
+    expect(h27.get('2027-08-02')).toBe('August bank holiday');
+    expect(h27.size).toBe(10);
+    // St Brigid's Day falls on 1 February when that is a Friday (2030).
+    expect(publicHolidays(2030).get('2030-02-01')).toBe('St Brigid’s Day');
+  });
+  it('knows the Christmas closure and exam sessions', async () => {
+    const { dayInfo } = await import('../data/calendar');
+    expect(dayInfo('2026-12-23').closed).toBeUndefined();
+    expect(dayInfo('2026-12-24').closed?.label).toMatch(/College closed/);
+    expect(dayInfo('2027-01-03').closed).toBeDefined();
+    expect(dayInfo('2027-01-04').closed).toBeUndefined();
+    expect(dayInfo('2026-12-10').exams?.label).toBe('Semester 1 exams');
+    expect(dayInfo('2026-12-23').exams).toBeUndefined();
+  });
+});

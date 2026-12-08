@@ -1,3 +1,4 @@
+import { dayAfter, dayInfo } from '../data/calendar';
 import { dublinDateParts, ymd, type Interval, type LibrarySchedule, type Period } from './parse';
 
 /** How a space's opening hours are known. */
@@ -93,6 +94,10 @@ interface DayPlan {
   known: boolean;
   intervals: Interval[];
   raw?: string;
+  /** Label of a College-wide closure covering this day. */
+  collegeClosed?: { label: string; reopens: string };
+  /** Name of a public holiday on this day. */
+  holiday?: string;
 }
 
 function planDays(spec: HoursSpec, schedules: Record<string, LibrarySchedule | undefined>, start: { y: number; m: number; d: number }, count: number): DayPlan[] {
@@ -101,25 +106,34 @@ function planDays(spec: HoursSpec, schedules: Record<string, LibrarySchedule | u
     const c = addDays(start.y, start.m, start.d, i);
     const date = ymd(c.y, c.m, c.d);
     const wd = monFirst(new Date(Date.UTC(c.y, c.m - 1, c.d)).getUTCDay());
+    const info = dayInfo(date);
+    const collegeClosed = info.closed ? { label: info.closed.label, reopens: dayAfter(info.closed.to) } : undefined;
+    const holiday = info.holiday;
     if (spec.kind === 'weekly') {
-      out.push({ date, known: true, intervals: spec.week[wd] ?? [] });
+      // Trinity's listed building hours are term-time hours: they do not apply when the College is
+      // closed, and may not apply on public holidays.
+      if (collegeClosed) out.push({ date, known: true, intervals: [], collegeClosed, holiday });
+      else if (holiday) out.push({ date, known: false, intervals: [], holiday });
+      else out.push({ date, known: true, intervals: spec.week[wd] ?? [] });
       continue;
     }
     if (spec.kind === 'unknown') {
-      out.push({ date, known: false, intervals: [] });
+      out.push({ date, known: false, intervals: [], holiday });
       continue;
     }
     const sched = schedules[spec.key];
     const period = sched ? periodFor(sched.periods, date) : null;
     if (!period) {
-      out.push({ date, known: false, intervals: [] });
+      // No published Library hours, but the College is closed that day: the Library is too.
+      if (collegeClosed) out.push({ date, known: true, intervals: [], collegeClosed, holiday });
+      else out.push({ date, known: false, intervals: [], holiday });
       continue;
     }
     const early = spec.closeEarlyMins ?? 0;
     const intervals = period.days[wd]
       .map(([a, b]): Interval => (b < 1440 && early ? [a, b - early] : [a, b]))
       .filter(([a, b]) => b > a);
-    out.push({ date, known: true, intervals, raw: period.raw[wd] });
+    out.push({ date, known: true, intervals, raw: period.raw[wd], holiday });
   }
   return out;
 }
@@ -181,6 +195,20 @@ const HORIZON_DAYS = 9;
 
 /** Compute the open/closed status of a space at a given instant. */
 export function computeStatus(
+  spec: HoursSpec,
+  schedules: Record<string, LibrarySchedule | undefined>,
+  now: Date,
+): Status {
+  const st = statusInner(spec, schedules, now);
+  if (spec.kind === 'library' && st.state !== 'unknown') {
+    const p = dublinDateParts(now);
+    const hol = dayInfo(ymd(p.y, p.m, p.d)).holiday;
+    if (hol) st.detail += ` Today is a public holiday (${hol}): check the Library website before you go.`;
+  }
+  return st;
+}
+
+function statusInner(
   spec: HoursSpec,
   schedules: Record<string, LibrarySchedule | undefined>,
   now: Date,
@@ -262,6 +290,27 @@ export function computeStatus(
     }
   }
 
+  if (todayPlan.collegeClosed) {
+    const [ry, rm, rd] = todayPlan.collegeClosed.reopens.split('-').map(Number);
+    const reopen = absMinute(ry, rm, rd);
+    return {
+      state: 'closed',
+      confidence,
+      label: `Closed · College reopens ${relDay(reopen, nowA)}`,
+      detail: `${todayPlan.collegeClosed.label}. Trinity’s academic calendar lists the College as closed until ${relDay(reopen - 1, nowA)} inclusive.`,
+      minutesUntilOpen: reopen - nowA,
+    };
+  }
+
+  if (todayPlan.holiday && !todayPlan.known) {
+    return {
+      state: 'unknown',
+      confidence,
+      label: 'Bank holiday · hours vary',
+      detail: `Today is a public holiday (${todayPlan.holiday}). The usual listed hours may not apply.`,
+    };
+  }
+
   if (!todayPlan.known && !open.some(([a]) => a > nowA)) {
     return {
       state: 'unknown',
@@ -309,7 +358,8 @@ export function weekRows(
     const dt = new Date(Date.UTC(y, m - 1, d));
     const label = i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : `${DOW_SHORT[dt.getUTCDay()]} ${d} ${MON_SHORT[m - 1]}`;
     let text: string;
-    if (!pl.known) text = 'Not yet published';
+    if (pl.collegeClosed) text = 'Closed';
+    else if (!pl.known) text = pl.holiday ? 'May differ' : 'Not yet published';
     else if (pl.intervals.length === 0) text = pl.raw && !/closed/i.test(pl.raw) && pl.raw.trim() ? pl.raw : 'Closed';
     else if (pl.intervals.length === 1 && pl.intervals[0][0] === 0 && pl.intervals[0][1] >= 1440) text = 'Open 24 hours';
     else text = pl.intervals.map(([a, b]) => `${fmtTime(a)}–${fmtTime(b)}`).join(', ');
@@ -326,6 +376,8 @@ export function weekRows(
         text = 'Closed';
       }
     }
+    if (!note && pl.collegeClosed) note = 'College closed';
+    if (pl.holiday) note = note ? `${note} · ${pl.holiday}` : `${pl.holiday} (public holiday)`;
     return { date: pl.date, label, text, isToday: i === 0, note };
   });
 }

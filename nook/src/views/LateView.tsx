@@ -7,7 +7,7 @@ import { Section, SpaceCard } from '../ui/components';
 import { IconDoor } from '../ui/icons';
 
 export function LateView() {
-  const { statusOf, now, profile } = useApp();
+  const { statusOf, now, profile, day } = useApp();
   const usable = SPACES.filter((s) => canUse(s, profile));
   const allNight = usable.filter((s) => s.hours.kind === 'library' && (s.hours.key === 'kinsella' || s.hours.key === 'reading1937'));
   const lateTonight = usable
@@ -56,7 +56,14 @@ export function LateView() {
       </Section>
 
       <Section title="Campus gates right now">
-        <ul className="gates">
+        {(day.closed || day.holiday) && (
+          <p className="warn-note">
+            {day.closed
+              ? 'The College is closed today, so the normal gate times below do not apply. Expect most gates to be locked.'
+              : `Today is a public holiday (${day.holiday}). Trinity says gate times can differ, so treat the times below as a guide.`}
+          </p>
+        )}
+        <ul className={`gates ${day.closed ? 'dim' : ''}`}>
           {gates.map(({ gate, mode, until, next }) => (
             <li key={gate.id} className={`gate g-${mode}`}>
               <IconDoor size={20} />
@@ -99,7 +106,7 @@ export function LateView() {
               Source
             </a>
           </li>
-          <li>Front Gate (College Green) and Lincoln Place stay open until midnight every day.</li>
+          <li>Front Gate (College Green) and Lincoln Place normally stay open until midnight every day.</li>
         </ul>
       </Section>
     </div>

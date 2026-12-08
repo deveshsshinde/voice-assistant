@@ -364,3 +364,9 @@ h1, h2, h3 { margin: 0; line-height: 1.2; }
 .peek-list li:last-child a { border-bottom: 0; }
 .peek-name { font-weight: 650; font-size: 0.9rem; }
 .app.wide .map-peek { bottom: 60px; }
+
+/* Academic calendar notes */
+.cal-note { margin: 10px 0 0; font-size: 14px; line-height: 1.45; opacity: .95; }
+.cal-note a { color: inherit; text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
+.warn-note { margin: 0 0 12px; padding: 10px 12px; border-radius: 10px; background: #fbefd9; color: #6b4300; border: 1px solid #ecd2a2; font-size: 14px; }
+.gates.dim { opacity: .55; }

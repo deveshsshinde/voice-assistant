@@ -1,5 +1,7 @@
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
+import { dayInfo, type DayInfo } from './data/calendar';
 import { SPACES } from './data/spaces';
+import { dublinDateParts, ymd } from './hours/parse';
 import type { Space } from './data/types';
 import { computeStatus, type Status } from './hours/status';
 import { useSchedules, type ScheduleState } from './hours/useSchedules';
@@ -9,6 +11,9 @@ import type { Profile } from './lib/match';
 
 interface AppState {
   now: Date;
+  /** Today's date in Dublin (YYYY-MM-DD) and what the academic calendar says about it. */
+  today: string;
+  day: DayInfo;
   hours: ScheduleState;
   statusOf: (s: Space) => Status;
   profile: Profile;
@@ -32,8 +37,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo<AppState>(() => {
     const cache = new Map<string, Status>();
+    const p = dublinDateParts(now);
+    const today = ymd(p.y, p.m, p.d);
     return {
       now,
+      today,
+      day: dayInfo(today),
       hours,
       statusOf: (s) => {
         let st = cache.get(s.id);

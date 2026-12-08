@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { CALENDAR_SOURCE } from '../data/calendar';
 import { CATEGORY_LABEL, NOISE_HELP, NOISE_LABEL, type Space } from '../data/types';
 import type { Status } from '../hours/status';
 import { fmtDistance, walkMinutes } from '../lib/geo';
@@ -156,5 +157,53 @@ export function Section({ title, children, aside }: { title: string; children: R
       </div>
       {children}
     </section>
+  );
+}
+
+const fmtDay = (date: string, withDow = false) => {
+  const [y, m, d] = date.split('-').map(Number);
+  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-IE', {
+    timeZone: 'UTC',
+    day: 'numeric',
+    month: 'short',
+    ...(withDow ? { weekday: 'short' } : {}),
+  });
+};
+
+/** One line about today from the academic calendar: closure, public holiday or exam season. */
+export function CalendarNote() {
+  const { day } = useApp();
+  let text: ReactNode = null;
+  if (day.closed) {
+    const [y, m, d] = day.closed.to.split('-').map(Number);
+    const reopen = new Date(Date.UTC(y, m - 1, d + 1)).toISOString().slice(0, 10);
+    text = (
+      <>
+        <strong>Trinity is closed for Christmas</strong> ({fmtDay(day.closed.from)} – {fmtDay(day.closed.to)}). Spaces
+        reopen on {fmtDay(reopen, true).replace(',', '')}.
+      </>
+    );
+  } else if (day.holiday) {
+    text = (
+      <>
+        <strong>{day.holiday}</strong> is a public holiday: opening hours and gate times may differ.
+      </>
+    );
+  } else if (day.exams) {
+    text = (
+      <>
+        <strong>Exam season</strong> ({day.exams.label.toLowerCase()}, {fmtDay(day.exams.from)}–{fmtDay(day.exams.to)}).
+        Libraries fill up early. Good luck!
+      </>
+    );
+  }
+  if (!text) return null;
+  return (
+    <p className="cal-note">
+      {text}{' '}
+      <a href={CALENDAR_SOURCE.url} target="_blank" rel="noreferrer">
+        Calendar
+      </a>
+    </p>
   );
 }

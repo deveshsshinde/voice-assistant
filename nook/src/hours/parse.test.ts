@@ -109,8 +109,25 @@ describe('computeStatus', () => {
     expect(s.label).toBe('Closed · reopens Mon 4 Jan 09:30');
   });
   it('unknown once the published schedule runs out', () => {
-    const s = computeStatus(complex, schedules, at('2026-12-29T12:00'));
+    const s = computeStatus(complex, schedules, at('2027-01-12T12:00'));
     expect(s.state).toBe('unknown');
+  });
+  it('closed during the official College closure even without published hours', () => {
+    const s = computeStatus(complex, schedules, at('2026-12-29T12:00'));
+    expect(s.state).toBe('closed');
+    expect(s.label).toBe('Closed · College reopens Mon');
+  });
+  it('listed weekly hours give way to the College closure and public holidays', () => {
+    const spec = { kind: 'weekly', week: Array(7).fill([[480, 1320]]), sourceLabel: 'x', sourceUrl: 'x' } as const;
+    const xmas = computeStatus(spec as never, {}, at('2026-12-24T12:00'));
+    expect(xmas.state).toBe('closed');
+    expect(xmas.label).toBe('Closed · College reopens Mon 4 Jan');
+    // 23 Dec: last open day before the closure, so it closes at 22:00 and the next opening is beyond the horizon.
+    expect(computeStatus(spec as never, {}, at('2026-12-23T23:00')).label).toBe('Closed');
+    const patricks = computeStatus(spec as never, {}, at('2027-03-17T12:00'));
+    expect(patricks.state).toBe('unknown');
+    expect(patricks.label).toBe('Bank holiday · hours vary');
+    expect(computeStatus(spec as never, {}, at('2027-03-18T12:00')).label).toBe('Open until 22:00');
   });
   it('weekly hours spec', () => {
     const spec = { kind: 'weekly', week: [[[480, 1320]], [], [], [], [], [], []], sourceLabel: 'x', sourceUrl: 'x' } as const;
