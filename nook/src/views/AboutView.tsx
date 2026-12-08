@@ -1,3 +1,4 @@
+import { CALENDAR_SOURCE } from '../data/calendar';
 import { LIBRARY_PAGES } from '../hours/parse';
 import { SPACES } from '../data/spaces';
 import { useApp } from '../state';
@@ -38,7 +39,15 @@ export function AboutView() {
           are open, swipe-only or locked right now.
         </li>
         <li>
+          <strong>Knows the academic calendar.</strong> College closures, public holidays and exam season come from
+          Trinity’s official academic year structure, so Nook won’t send you to a locked building on St Stephen’s Day.
+        </li>
+        <li>
           <strong>Where are my books?</strong> Study on the floor that holds your subject.
+        </li>
+        <li>
+          <strong>Works in the basement.</strong> Once opened, Nook works offline with the last hours it saw, follows
+          your phone’s dark mode, and can be added to your home screen.
         </li>
       </ul>
       <h2>Data sources</h2>
@@ -71,6 +80,12 @@ export function AboutView() {
             Trinity College Maps
           </a>{' '}
           (building locations, building hours, accessibility, gate times)
+        </li>
+        <li>
+          <a href={CALENDAR_SOURCE.url} target="_blank" rel="noreferrer">
+            {CALENDAR_SOURCE.label}
+          </a>{' '}
+          (College closures and exam sessions); Irish public holidays from the statutory rules
         </li>
         <li>
           Map tiles © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors

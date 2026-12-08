@@ -31,16 +31,30 @@ Nook answers one question: *where can I study right now, the way I like to study
 - **Profile**: undergrad or postgrad, and Disability Service registration, which
   unlocks restricted rooms such as the 1937 Reading Room or ATIC. Favourites are
   saved on your device.
-- Responsive: a list-and-map split on desktop and a bottom-tab app on mobile. It
-  is installable as a PWA.
+- **Academic calendar**: the official Christmas closure (24 Dec 2026 to 3 Jan
+  2027), Irish public holidays and exam sessions come from Trinity's 2026/27
+  academic year structure. Campus-map hours and gate times give way to them, and
+  the Spaces screen says when it is exam season.
+- **Library notices**: if the Library posts an "urgent notice" banner, such as an
+  unexpected closure, Nook shows it on the affected spaces.
+- **Works offline**: a service worker keeps the app and the last live hours, so
+  it opens with no signal. It follows the device's dark mode and can be
+  installed to the home screen.
+- **Accessible**: passes axe-core with zero violations on every view, in light
+  and dark mode. It has keyboard navigation, focus management, a skip link and
+  reduced-motion support.
+- Responsive: a list-and-map split on desktop and a bottom-tab app on mobile. Map
+  pins are clustered by screen distance, so they never overlap.
 
 ## Run it
 
 ```bash
 npm install
 npm run dev        # http://localhost:5173
-npm test           # 37 unit tests (parser, status engine, filters, quiz, gates)
+npm test           # 47 unit tests (parser, status engine, calendar, API, filters, quiz)
 npm run build      # type-check and build the production bundle in dist/
+npm run e2e        # build, then 12 browser flows (needs Playwright + Chromium:
+                   #   npm i -D playwright && npx playwright install chromium)
 ```
 
 Add `?now=2026-12-25T12:00` to the URL to preview any moment, for example the
@@ -61,6 +75,7 @@ All facts come from public tcd.ie pages, and each space links its own sources:
 - The campus map building database
 - The campus access-times page
 - Student orientation safety information
+- Trinity's academic year structure 2026/27 (closures and exam sessions)
 
 ## Disclaimer
 
