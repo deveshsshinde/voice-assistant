@@ -6,7 +6,7 @@ spirit of Cambridge's [Spacefinder](https://spacefinder.lib.cam.ac.uk/) and Leed
 Nook answers one question: *where can I study right now, the way I like to study?*
 
 **Live:** https://nook-tcd-devesh-b5f1.vercel.app ·
-**Demo video (5 min, narrated):** https://nook-tcd-devesh-b5f1.vercel.app/demo/nook-demo.mp4
+**Demo video (5 min, narrated):** https://youtu.be/DBApD7gFG-U (also at https://nook-tcd-devesh-b5f1.vercel.app/demo/nook-demo.mp4)
 
 ## Features
 
