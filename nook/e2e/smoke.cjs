@@ -166,6 +166,20 @@ async function waitForServer() {
       await done(p);
     });
 
+    await step('map: campus plan drawn under the pins, names appear when zoomed in', async () => {
+      const p = await open('#/map');
+      await p.locator('.cp-building').first().waitFor({ state: 'attached' });
+      assert.ok((await p.locator('.cp-building').count()) > 100, 'building footprints');
+      assert.ok(await p.locator('.cp-grounds').count(), 'campus outline');
+      assert.equal(await p.locator('.cp-label span:visible').count(), 0, 'labels hidden when zoomed out');
+      for (let i = 0; i < 3; i++) {
+        await p.click('.leaflet-control-zoom-in');
+        await p.waitForTimeout(350);
+      }
+      assert.ok((await p.locator('.cp-label span:visible').count()) > 0, 'labels shown when zoomed in');
+      await done(p);
+    });
+
     await step('live hours: /api/hours data is used and a Library notice is shown', async () => {
       const ctx = await browser.newContext({ viewport: { width: 1360, height: 860 } });
       const p = await ctx.newPage();

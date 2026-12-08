@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from 'react';
 import { COOL_SPOTS, SPOT_KIND_LABEL, type CoolSpot } from '../data/coolspots';
 import { SPACES } from '../data/spaces';
 import type { Space } from '../data/types';
-import { coordsOf } from '../lib/geo';
+import { BUILDINGS, coordsOf } from '../lib/geo';
+import { decodeCampus } from '../lib/campus';
 import { canUse } from '../lib/match';
 import { useApp } from '../state';
 import { computeStatus } from '../hours/status';
@@ -39,6 +40,37 @@ const SPOT_GLYPH: Record<CoolSpot['kind'], string> = {
 };
 // Cool spots on the main campus (the Botanic Garden in Dartry is off this map's default view).
 const ON_CAMPUS_SPOTS = COOL_SPOTS.filter((s) => s.campus === 'Main campus');
+
+const CAMPUS = decodeCampus();
+
+/**
+ * Draws Trinity's campus plan (grounds, lawns, paths, building footprints and names) between the
+ * street tiles and the pins, so buildings are easy to recognise even if the tiles fail to load.
+ */
+function addCampusPlan(m: L.Map) {
+  m.createPane('campus').style.zIndex = '250';
+  m.createPane('campusLabels').style.zIndex = '350';
+  const pane = 'campus';
+  const renderer = L.svg({ pane, padding: 0.5 });
+  const opts = (className: string): L.PolylineOptions => ({ pane, renderer, className, interactive: false });
+  for (const ring of CAMPUS.outline) L.polygon(ring, opts('cp-grounds')).addTo(m);
+  for (const g of CAMPUS.green) L.polygon(g.ring, opts(g.pitch ? 'cp-pitch' : 'cp-green')).addTo(m);
+  for (const p of CAMPUS.paths) L.polyline(p.line, opts(p.service ? 'cp-road' : 'cp-path')).addTo(m);
+  for (const b of CAMPUS.buildings) L.polygon(b, opts('cp-building')).addTo(m);
+  // Name only the buildings and squares that have a study space or cool spot, from Trinity's own
+  // campus-map database. Squares and lawns (ids 5000+) are styled as open areas.
+  const used = new Set([...SPACES.map((s) => s.building), ...COOL_SPOTS.flatMap((s) => (s.building ? [s.building] : []))]);
+  for (const b of Object.values(BUILDINGS)) {
+    if (!used.has(b.id) || b.id === '148') continue; // St James's Hospital is off this plan
+    L.marker([b.lat, b.lng], {
+      pane: 'campusLabels',
+      interactive: false,
+      keyboard: false,
+      icon: L.divIcon({ className: Number(b.id) >= 5000 ? 'cp-label cp-area' : 'cp-label', html: `<span>${esc(b.name)}</span>`, iconSize: [0, 0] }),
+    }).addTo(m);
+  }
+  m.attributionControl.addAttribution('Campus plan: OpenStreetMap contributors (ODbL)');
+}
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 
@@ -84,8 +116,14 @@ export function MapView({
         setNoTiles(false);
       })
       .addTo(m);
+    addCampusPlan(m);
     setZoom(m.getZoom());
-    m.on('zoomend', () => setZoom(m.getZoom()));
+    const zoomClass = () => el.current?.classList.toggle('show-labels', m.getZoom() >= 17);
+    zoomClass();
+    m.on('zoomend', () => {
+      setZoom(m.getZoom());
+      zoomClass();
+    });
     layer.current = L.layerGroup().addTo(m);
     meLayer.current = L.layerGroup().addTo(m);
     map.current = m;
@@ -233,7 +271,7 @@ export function MapView({
           {geo.status === 'asking' ? 'Locating…' : 'Me'}
         </button>
       </div>
-      {noTiles && <p className="map-notiles">Street map didn’t load. Pins are still accurate.</p>}
+      {noTiles && <p className="map-notiles">Street map didn’t load. The campus plan and pins are still accurate.</p>}
       <div className="map-legend" aria-hidden>
         <span><i className="lg open" /> Open</span>
         <span><i className="lg soon" /> Closing soon</span>

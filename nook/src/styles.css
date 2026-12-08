@@ -496,3 +496,28 @@ h1:focus, .main:focus { outline: none; }
 .busy-err { color: var(--warn-ink); font-weight: 600; margin: 8px 0 0; }
 .busy-ok:empty, .busy-err:empty { margin: 0; }
 .busy-note { margin: 10px 0 0; }
+
+/* Campus plan drawn under the pins (OpenStreetMap footprints) */
+.map .cp-grounds { fill: #e6f0f8; fill-opacity: 0.78; stroke: #0569b9; stroke-width: 2; stroke-dasharray: 6 4; stroke-opacity: 0.8; }
+.map .cp-green { fill: #cfe5c3; fill-opacity: 0.95; stroke: #9fc58f; stroke-width: 1; }
+.map .cp-pitch { fill: #b9dca8; fill-opacity: 0.95; stroke: #fff; stroke-width: 1.5; }
+.map .cp-path { fill: none; stroke: #ffffff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-opacity: 0.95; }
+.map .cp-road { fill: none; stroke: #ffffff; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.map .cp-building { fill: #b9c4d0; fill-opacity: 1; stroke: #53565a; stroke-width: 1; }
+.cp-label { pointer-events: none; }
+.cp-label span {
+  position: absolute; transform: translate(-50%, 19px); white-space: nowrap;
+  font: 700 11px/1.2 var(--sans); color: #1d4289; letter-spacing: 0.01em;
+  text-shadow: 0 0 2px #fff, 0 0 2px #fff, 0 0 3px #fff;
+  display: none;
+}
+.map.show-labels .cp-label span { display: block; }
+.cp-area span { font-style: italic; font-weight: 650; color: #2f6b2a; }
+@media (prefers-color-scheme: dark) {
+  .map .cp-grounds { fill: #1d4289; fill-opacity: 0.35; stroke: #4fa3e0; }
+  .map .cp-green { fill: #1f3d2a; stroke: #2f5a3d; }
+  .map .cp-pitch { fill: #24492f; stroke: #3b6b48; }
+  .map .cp-path, .map .cp-road { stroke: #3a4a66; }
+  .map .cp-building { fill: #2c3c58; stroke: #82b4dc; }
+  .cp-label span { color: #e6f0f8; text-shadow: 0 0 2px #0a1322, 0 0 3px #0a1322, 0 0 4px #0a1322; }
+}
