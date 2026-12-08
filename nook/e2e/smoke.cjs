@@ -159,6 +159,13 @@ async function waitForServer() {
       assert.ok(min >= 34, `closest pins ${Math.round(min)}px apart`);
       const [inner, scroll] = await p.evaluate(() => [innerWidth, document.documentElement.scrollWidth]);
       assert.equal(inner, scroll, 'page wider than the phone');
+      // The zoom buttons never cover the map's own buttons.
+      const z = await p.locator('.leaflet-control-zoom').boundingBox();
+      for (const b of await p.locator('.map-btn').all()) {
+        const r = await b.boundingBox();
+        const overlap = r.x < z.x + z.width && z.x < r.x + r.width && r.y < z.y + z.height && z.y < r.y + r.height;
+        assert.ok(!overlap, `zoom control overlaps "${await b.textContent()}"`);
+      }
       await p.locator('.marker:not(.cluster)').first().dispatchEvent('click');
       await p.locator('.map-peek').waitFor();
       await p.keyboard.press('Escape');

@@ -322,7 +322,7 @@ h1, h2, h3 { margin: 0; line-height: 1.2; }
 .map-wrap { position: relative; height: 100%; min-height: 300px; }
 .app.narrow .main > .view:has(.map-wrap) { padding: 0; max-width: none; height: 100%; }
 .map { position: absolute; inset: 0; background: var(--map-bg); }
-.map-controls { position: absolute; top: 10px; right: 10px; z-index: 500; display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.map-controls { position: absolute; top: 10px; right: 10px; left: 54px; z-index: 500; display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
 .map-btn { border: 1px solid var(--line); background: var(--card); border-radius: 9px; padding: 6px 10px; font-weight: 650; font-size: 0.82rem; cursor: pointer; box-shadow: var(--shadow); }
 .map-btn:hover { border-color: var(--ink-2); }
 .map-legend { position: absolute; left: 10px; bottom: 22px; z-index: 500; background: var(--glass); border-radius: 10px; padding: 6px 10px; display: flex; gap: 10px; font-size: 0.74rem; font-weight: 600; box-shadow: var(--shadow); flex-wrap: wrap; max-width: calc(100% - 20px); }
