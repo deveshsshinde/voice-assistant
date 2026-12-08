@@ -250,10 +250,12 @@ async function waitForServer() {
       await done(p);
     });
 
-    await step('mobile cool spots: six-tab bottom bar fits, no sideways scroll', async () => {
+    await step('mobile cool spots: six tabs on one row, no sideways scroll', async () => {
       const p = await open('#/cool', { mobile: true });
       await p.locator('.spot-card').first().waitFor();
       assert.equal(await p.locator('.bottom-nav a, .bottom-nav button').count(), 6);
+      const tops = await p.$$eval('.bottom-nav a, .bottom-nav button', (els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
+      assert.equal(new Set(tops).size, 1, `tabs on one row (tops ${tops})`);
       const [inner, scroll] = await p.evaluate(() => [innerWidth, document.documentElement.scrollWidth]);
       assert.equal(inner, scroll, 'page wider than the phone');
       await p.goto(BASE + '#/cool/sport-centre');

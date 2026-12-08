@@ -96,7 +96,7 @@ h1, h2, h3 { margin: 0; line-height: 1.2; }
 .tab.on { color: var(--ink); border-bottom-color: var(--lamp); }
 
 .bottom-nav {
-  display: grid; grid-template-columns: repeat(5, 1fr); background: var(--card); border-top: 1px solid var(--line);
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); background: var(--card); border-top: 1px solid var(--line);
   padding-bottom: env(safe-area-inset-bottom); z-index: 1000;
 }
 .bottom-nav a {
