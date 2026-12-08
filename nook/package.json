@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "fetch-hours": "node --experimental-strip-types scripts/fetch-hours.ts"
+    "fetch-hours": "node --experimental-strip-types scripts/fetch-hours.ts",
+    "e2e": "npm run build && node e2e/smoke.cjs"
   },
   "dependencies": {
     "leaflet": "1.9",

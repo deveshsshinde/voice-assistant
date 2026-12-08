@@ -74,6 +74,15 @@ export function matchesQuery(space: Space, q: string): boolean {
   return words.every((w) => hay.includes(w));
 }
 
+/** How well a space's name matches a search: 2 = every word in the name, 1 = some, 0 = none. */
+export function nameScore(space: Space, q: string): number {
+  const words = norm(q).split(/\s+/).filter(Boolean);
+  if (!words.length) return 0;
+  const name = norm(space.name);
+  const hits = words.filter((w) => name.includes(w)).length;
+  return hits === words.length ? 2 : hits ? 1 : 0;
+}
+
 export function applyFilters(space: Space, f: Filters, status: Status): boolean {
   if (f.openNow && status.state !== 'open') return false;
   if (f.noise.length && !f.noise.includes(space.noise)) return false;

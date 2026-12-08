@@ -73,6 +73,7 @@ export function SpaceDetail({ id, onBack }: { id: string; onBack: () => void }) 
   const dist = distanceTo(space);
   const building = BUILDINGS[space.building];
   const restricted = !canUse(space, profile);
+  const libKey = space.hours.kind === 'library' ? space.hours.key : null;
 
   return (
     <article className="view detail" aria-labelledby="space-title">
@@ -104,6 +105,16 @@ export function SpaceDetail({ id, onBack }: { id: string; onBack: () => void }) 
         )}
       </div>
       <p className="status-detail">{status.detail}</p>
+
+      {libKey &&
+        hours.schedules[libKey]?.notices?.map((n) => (
+          <p key={n} className="notice warn" role="note">
+            <strong>Library notice:</strong> {n}{' '}
+            <a href={LIBRARY_PAGES[libKey].url} target="_blank" rel="noreferrer">
+              Details
+            </a>
+          </p>
+        ))}
 
       {restricted && (
         <p className="notice warn">

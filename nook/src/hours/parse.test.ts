@@ -156,3 +156,20 @@ describe('midnight wording', () => {
     expect(computeStatus(spec as never, {}, at('2026-12-08T15:00')).label).toBe('Open until midnight');
   });
 });
+
+describe('urgent notices', () => {
+  it('finds none on the current pages (the old notices are commented out)', () => {
+    const html = readFileSync(new URL('./__fixtures__/reading1937.html', import.meta.url), 'utf8');
+    expect(parseLibraryPage(html, 'reading1937', 'u', new Date('2026-12-08T12:00:00Z')).notices).toEqual([]);
+  });
+  it('picks up a notice once the Library un-comments it', () => {
+    const html = readFileSync(new URL('./__fixtures__/reading1937.html', import.meta.url), 'utf8');
+    // Remove the comment markers around the real "Urgent notice" section.
+    const live = html.replace(/<!--(\s*<section class="section-hero[\s\S]*?<\/section>[\s\S]*?)!-->/, '$1');
+    const sched = parseLibraryPage(live, 'reading1937', 'u', new Date('2026-12-08T12:00:00Z'));
+    expect(sched.notices).toHaveLength(1);
+    expect(sched.notices![0]).toMatch(/^Kinsella Hall and the 1937 Reading Room will remain closed/);
+    // Hours are still parsed as normal.
+    expect(sched.periods.length).toBeGreaterThan(0);
+  });
+});

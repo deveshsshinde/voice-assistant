@@ -100,8 +100,9 @@ export function CategoryGlyph({ space }: { space: Space }) {
 }
 
 export function SpaceCard({ space, extra }: { space: Space; extra?: ReactNode }) {
-  const { statusOf, distanceTo } = useApp();
+  const { statusOf, distanceTo, hours } = useApp();
   const status = statusOf(space);
+  const notice = space.hours.kind === 'library' && !!hours.schedules[space.hours.key]?.notices?.length;
   const dist = distanceTo(space);
   return (
     <a className={`card state-${status.state}`} href={`#/space/${space.id}`}>
@@ -117,6 +118,7 @@ export function SpaceCard({ space, extra }: { space: Space; extra?: ReactNode })
         </div>
         <div className="card-tags">
           <span className="muted small">{CATEGORY_LABEL[space.category]}</span>
+          {notice && <Tag tone="warn">Library notice</Tag>}
           {space.bookable && <Tag tone="accent">Bookable</Tag>}
           {space.access === 'postgrad' && <Tag tone="warn">Postgrads</Tag>}
           {space.access === 'disability' && <Tag tone="warn">DS-registered</Tag>}

@@ -39,6 +39,8 @@ export interface LibrarySchedule {
   periods: Period[];
   closures: Closure[];
   footnotes: string[];
+  /** Visible "urgent notice"-style banners on the page (e.g. an unexpected closure). */
+  notices?: string[];
 }
 
 export interface YMD {
@@ -223,6 +225,16 @@ export function parseLibraryPage(html: string, key: string, url: string, fetched
   );
   const upd = /Updated\s+(\d{1,2}\s+[A-Z][a-z]+\s+\d{4})/.exec(bodyText);
 
+  // Hero banners the Library uses for urgent notices, e.g. "Kinsella Hall … will remain closed …".
+  const notices: string[] = [];
+  for (const sec of clean.matchAll(/<section[^>]*class="[^"]*section-hero[^"]*"[^>]*>([\s\S]*?)<\/section>/gi)) {
+    const title = textOf(/<h2[^>]*>([\s\S]*?)<\/h2>/i.exec(sec[1])?.[1] ?? '');
+    const summary = textOf(/class="section--summary"[^>]*>([\s\S]*?)<\/div>/i.exec(sec[1])?.[1] ?? '');
+    if (summary && (/notice|alert|closure|update/i.test(title) || /\bclos(ed|ure|ing)\b|reopen|re-open/i.test(summary))) {
+      notices.push(summary);
+    }
+  }
+
   return {
     key,
     url,
@@ -231,6 +243,7 @@ export function parseLibraryPage(html: string, key: string, url: string, fetched
     periods,
     closures,
     footnotes,
+    notices,
   };
 }
 

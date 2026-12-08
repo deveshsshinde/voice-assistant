@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { SPACES } from '../data/spaces';
 import type { Noise } from '../data/types';
 import { useStored } from '../lib/hooks';
-import { applyFilters, canUse, defaultRank, EMPTY_FILTERS, NEED_LABEL, type Filters, type Need } from '../lib/match';
+import { applyFilters, canUse, defaultRank, EMPTY_FILTERS, nameScore, NEED_LABEL, type Filters, type Need } from '../lib/match';
 import { useApp } from '../state';
 import { CalendarNote, Chip, EmptyState, SpaceCard } from '../ui/components';
 import { IconLocate, IconSearch, IconX } from '../ui/icons';
@@ -47,6 +47,8 @@ export function SpacesView() {
         return cb - ca || defaultRank(a, b);
       });
     else rows.sort(defaultRank);
+    // While searching, spaces whose name matches come first (stable sort keeps the order above).
+    if (f.q.trim()) rows.sort((a, b) => nameScore(b.space, f.q) - nameScore(a.space, f.q));
     return rows;
   }, [allowed, f, onlySaved, favs, sort, geo.status, statusOf, distanceTo]);
 

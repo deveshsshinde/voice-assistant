@@ -139,3 +139,13 @@ describe('calendar', () => {
     expect(dayInfo('2026-12-23').exams).toBeUndefined();
   });
 });
+
+describe('search ranking', () => {
+  it('scores name matches above description-only matches', async () => {
+    const { nameScore } = await import('./match');
+    expect(nameScore(SPACE_BY_ID['kinsella-hall'], 'kinsella')).toBe(2);
+    expect(nameScore(SPACE_BY_ID['kinsella-hall'], 'kinsella hall')).toBe(2);
+    expect(nameScore(SPACE_BY_ID['kinsella-hall'], 'kinsella sofa')).toBe(1);
+    expect(nameScore(SPACE_BY_ID['ussher-upper'], 'kinsella')).toBe(0);
+  });
+});
