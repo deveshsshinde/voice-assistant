@@ -1,0 +1,111 @@
+import { describe, expect, it } from 'vitest';
+import snapshot from '../hours/snapshot.json';
+import type { LibrarySchedule } from '../hours/parse';
+import { computeStatus } from '../hours/status';
+import { SPACES, SPACE_BY_ID } from '../data/spaces';
+import { GATES, gateState } from '../data/gates';
+import subjects from '../data/subjects.json';
+import { coordsOf, distanceM } from './geo';
+import { applyFilters, canUse, EMPTY_FILTERS, rankQuiz, type Profile } from './match';
+
+const schedules = snapshot as unknown as Record<string, LibrarySchedule>;
+const ug: Profile = { who: 'ug', ds: false };
+const pg: Profile = { who: 'pg', ds: false };
+const at = (iso: string) => new Date(`${iso}Z`);
+const statusAt = (iso: string) => (s: (typeof SPACES)[number]) => computeStatus(s.hours, schedules, at(iso));
+
+describe('dataset integrity', () => {
+  it('has unique ids and resolvable coordinates near Dublin', () => {
+    const ids = new Set(SPACES.map((s) => s.id));
+    expect(ids.size).toBe(SPACES.length);
+    for (const s of SPACES) {
+      const c = coordsOf(s);
+      expect(distanceM(c, [53.3438, -6.2546]), s.id).toBeLessThan(4000);
+    }
+  });
+  it('every space cites at least one https source on an official or Sense domain', () => {
+    for (const s of SPACES) {
+      expect(s.sources.length, s.id).toBeGreaterThan(0);
+      for (const src of s.sources) expect(src.url, s.id).toMatch(/^https:\/\/(www\.)?tcd\.ie\//);
+      if (s.senseMap) expect(s.senseMap).toMatch(/^https:\/\/tcdsensemap\.ie\//);
+      if (s.bookable) expect(s.bookable.url).toMatch(/^https:\/\/tcd-ie\.libcal\.com\/reserve\//);
+    }
+  });
+  it('every library-hours space refers to a parsed schedule', () => {
+    for (const s of SPACES) if (s.hours.kind === 'library') expect(schedules[s.hours.key], s.id).toBeDefined();
+  });
+  it('weekly hours have seven days', () => {
+    for (const s of SPACES) if (s.hours.kind === 'weekly') expect(s.hours.week, s.id).toHaveLength(7);
+  });
+  it('every subject maps to a known library', () => {
+    for (const r of subjects) expect(['Ussher', 'Lecky', 'Boland', 'Hamilton', 'John Stearne']).toContain(r.library);
+  });
+});
+
+describe('access', () => {
+  it('hides postgrad and DS-only spaces from undergraduates', () => {
+    expect(canUse(SPACE_BY_ID['reading-room-1937'], ug)).toBe(false);
+    expect(canUse(SPACE_BY_ID['reading-room-1937'], pg)).toBe(true);
+    expect(canUse(SPACE_BY_ID['ussher-atic'], pg)).toBe(false);
+    expect(canUse(SPACE_BY_ID['ussher-atic'], { who: 'ug', ds: true })).toBe(true);
+  });
+});
+
+describe('filters', () => {
+  it('open now on a Tuesday afternoon includes the Library and excludes nothing that is closed', () => {
+    const st = statusAt('2026-12-08T14:00');
+    const open = SPACES.filter((s) => applyFilters(s, { ...EMPTY_FILTERS, openNow: true }, st(s)));
+    expect(open.map((s) => s.id)).toContain('boland-reading-rooms');
+    expect(open.every((s) => st(s).state === 'open')).toBe(true);
+  });
+  it('search is accent- and apostrophe-insensitive', () => {
+    const st = statusAt('2026-12-08T14:00');
+    const hits = SPACES.filter((s) => applyFilters(s, { ...EMPTY_FILTERS, q: 'oreilly' }, st(s)));
+    expect(hits.map((s) => s.id)).toContain('oreilly-garden');
+    const zon = SPACES.filter((s) => applyFilters(s, { ...EMPTY_FILTERS, q: 'zon mac leinn' }, st(s)));
+    expect(zon.map((s) => s.id)).toContain('tbsi-zml');
+  });
+});
+
+describe('quiz', () => {
+  it('all-nighter for an undergraduate returns Kinsella Hall only', () => {
+    const r = rankQuiz(SPACES, { task: 'focus', noise: 'silence', needs: [], when: 'allnight' }, statusAt('2026-12-08T23:30'), ug);
+    expect(r.map((x) => x.space.id)).toEqual(['kinsella-hall']);
+  });
+  it('all-nighter for a postgraduate includes the 1937 Reading Room', () => {
+    const r = rankQuiz(SPACES, { task: 'focus', noise: 'silence', needs: [], when: 'allnight' }, statusAt('2026-12-08T23:30'), pg);
+    expect(r.map((x) => x.space.id).sort()).toEqual(['kinsella-hall', 'reading-room-1937']);
+  });
+  it('group work never suggests silent individual spaces', () => {
+    const r = rankQuiz(SPACES, { task: 'group', noise: 'buzz', needs: [], when: 'now' }, statusAt('2026-12-08T14:00'), ug);
+    expect(r.length).toBeGreaterThan(0);
+    expect(r.every((x) => x.space.group)).toBe(true);
+  });
+  it('deep focus right now puts open silent spaces first', () => {
+    const r = rankQuiz(SPACES, { task: 'focus', noise: 'silence', needs: [], when: 'now' }, statusAt('2026-12-08T14:00'), ug);
+    expect(['silent']).toContain(r[0].space.noise);
+    expect(computeStatus(r[0].space.hours, schedules, at('2026-12-08T14:00')).state).toBe('open');
+  });
+  it('needs are hard requirements', () => {
+    const r = rankQuiz(SPACES, { task: 'focus', noise: 'silence', needs: ['bookable', 'sensory'], when: 'now' }, statusAt('2026-12-08T14:00'), ug);
+    expect(r.every((x) => !!x.space.bookable && x.space.category === 'sensory')).toBe(true);
+  });
+});
+
+describe('gates', () => {
+  it('Front Gate is open in the evening and locked after midnight', () => {
+    const front = GATES.find((g) => g.id === 'front')!;
+    expect(gateState(front, at('2026-12-08T23:00')).mode).toBe('open');
+    expect(gateState(front, at('2026-12-08T00:30')).mode).toBe('closed');
+  });
+  it('Naughton gate is swipe-only late on weekdays', () => {
+    const g = GATES.find((x) => x.id === 'naughton')!;
+    const s = gateState(g, at('2026-12-08T21:00'));
+    expect(s.mode).toBe('swipe');
+    expect(s.until).toBe(23 * 60 + 30);
+  });
+  it('Printing House Square gate chains to swipe after 19:00 on Sunday', () => {
+    const g = GATES.find((x) => x.id === 'phs')!;
+    expect(gateState(g, at('2026-12-13T19:30')).mode).toBe('swipe');
+  });
+});

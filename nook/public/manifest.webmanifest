@@ -1,0 +1,9 @@
+{
+  "name": "Nook: Trinity study-space finder",
+  "short_name": "Nook",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f4ee",
+  "theme_color": "#1b2a41",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

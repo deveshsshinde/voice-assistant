@@ -1,0 +1,584 @@
+{
+  "complex": {
+    "key": "complex",
+    "url": "https://www.tcd.ie/library/opening-hours/berkeley-lecky-ussher/",
+    "fetchedAt": "2026-12-08T11:53:11.412Z",
+    "pageUpdated": "12 November 2026",
+    "periods": [
+      {
+        "label": "Opening hours from Monday 26 October until Sunday 20 December - extended weekend hours",
+        "from": "2026-10-26",
+        "to": "2026-12-20",
+        "days": [
+          [
+            [
+              540,
+              1320
+            ]
+          ],
+          [
+            [
+              540,
+              1320
+            ]
+          ],
+          [
+            [
+              540,
+              1320
+            ]
+          ],
+          [
+            [
+              540,
+              1320
+            ]
+          ],
+          [
+            [
+              540,
+              1320
+            ]
+          ],
+          [
+            [
+              570,
+              1020
+            ]
+          ],
+          [
+            [
+              660,
+              1020
+            ]
+          ]
+        ],
+        "raw": [
+          "09:00–22:00",
+          "09:00–22:00",
+          "09:00–22:00",
+          "09:00–22:00",
+          "09:00–22:00",
+          "09:30–17:00",
+          "11:00–17:00"
+        ]
+      },
+      {
+        "label": "Opening hours from Monday 21 December until Sunday 27 December",
+        "from": "2026-12-21",
+        "to": "2026-12-27",
+        "days": [
+          [
+            [
+              540,
+              1320
+            ]
+          ],
+          [
+            [
+              540,
+              1020
+            ]
+          ],
+          [
+            [
+              570,
+              1020
+            ]
+          ],
+          [],
+          [],
+          [],
+          []
+        ],
+        "raw": [
+          "09:00–22:00",
+          "09:00–17:00",
+          "09:30–17:00",
+          "Closed",
+          "Closed",
+          "Closed",
+          "Closed"
+        ]
+      }
+    ],
+    "closures": [],
+    "footnotes": [
+      "The Ussher Library closes in the hour before this closing time - Kinsella Hall reopens shortly after"
+    ]
+  },
+  "hamilton": {
+    "key": "hamilton",
+    "url": "https://www.tcd.ie/library/opening-hours/hamilton/",
+    "fetchedAt": "2026-12-08T11:53:12.575Z",
+    "pageUpdated": "30 October 2026",
+    "periods": [
+      {
+        "label": "Opening hours from Monday 2 November until Sunday 13 December - extended weekend hours until 23:00",
+        "from": "2026-11-02",
+        "to": "2026-12-13",
+        "days": [
+          [
+            [
+              540,
+              1320
+            ]
+          ],
+          [
+            [
+              540,
+              1320
+            ]
+          ],
+          [
+            [
+              540,
+              1320
+            ]
+          ],
+          [
+            [
+              540,
+              1320
+            ]
+          ],
+          [
+            [
+              540,
+              1320
+            ]
+          ],
+          [
+            [
+              570,
+              1380
+            ]
+          ],
+          [
+            [
+              660,
+              1380
+            ]
+          ]
+        ],
+        "raw": [
+          "09:00–22:00",
+          "09:00–22:00",
+          "09:00–22:00",
+          "09:00–22:00",
+          "09:00–22:00",
+          "09:30–23:00",
+          "11:00–23:00"
+        ]
+      },
+      {
+        "label": "Opening hours from Monday 14 December until Sunday 20 December",
+        "from": "2026-12-14",
+        "to": "2026-12-20",
+        "days": [
+          [
+            [
+              540,
+              1320
+            ]
+          ],
+          [
+            [
+              540,
+              1320
+            ]
+          ],
+          [
+            [
+              540,
+              1320
+            ]
+          ],
+          [
+            [
+              540,
+              1320
+            ]
+          ],
+          [
+            [
+              540,
+              1320
+            ]
+          ],
+          [
+            [
+              570,
+              1005
+            ]
+          ],
+          [
+            [
+              660,
+              1005
+            ]
+          ]
+        ],
+        "raw": [
+          "09:00–22:00",
+          "09:00–22:00",
+          "09:00–22:00",
+          "09:00–22:00",
+          "09:00–22:00",
+          "09:30–16:45",
+          "11:00–16:45"
+        ]
+      },
+      {
+        "label": "Opening hours from Monday 21 December until Sunday 27 December",
+        "from": "2026-12-21",
+        "to": "2026-12-27",
+        "days": [
+          [
+            [
+              540,
+              1320
+            ]
+          ],
+          [
+            [
+              540,
+              1020
+            ]
+          ],
+          [
+            [
+              570,
+              1020
+            ]
+          ],
+          [],
+          [],
+          [],
+          []
+        ],
+        "raw": [
+          "09:00–22:00",
+          "09:00–17:00",
+          "09:30–17:00",
+          "Closed",
+          "Closed",
+          "Closed",
+          "Closed"
+        ]
+      }
+    ],
+    "closures": [],
+    "footnotes": []
+  },
+  "stearne": {
+    "key": "stearne",
+    "url": "https://www.tcd.ie/library/opening-hours/john-stearne-medical/",
+    "fetchedAt": "2026-12-08T11:53:13.621Z",
+    "pageUpdated": "30 October 2026",
+    "periods": [
+      {
+        "label": "Opening hours from Monday 14 September until Sunday 20 December",
+        "from": "2026-09-14",
+        "to": "2026-12-20",
+        "days": [
+          [
+            [
+              540,
+              1200
+            ]
+          ],
+          [
+            [
+              540,
+              1200
+            ]
+          ],
+          [
+            [
+              540,
+              1200
+            ]
+          ],
+          [
+            [
+              540,
+              1200
+            ]
+          ],
+          [
+            [
+              540,
+              1200
+            ]
+          ],
+          [
+            [
+              570,
+              780
+            ]
+          ],
+          []
+        ],
+        "raw": [
+          "09:00–20:00",
+          "09:00–20:00",
+          "09:00–20:00",
+          "09:00–20:00",
+          "09:00–20:00",
+          "09:30–13:00",
+          "Closed"
+        ]
+      },
+      {
+        "label": "Opening hours from Monday 21 December until Sunday 27 December",
+        "from": "2026-12-21",
+        "to": "2026-12-27",
+        "days": [
+          [
+            [
+              540,
+              1200
+            ]
+          ],
+          [
+            [
+              570,
+              1020
+            ]
+          ],
+          [
+            [
+              570,
+              1020
+            ]
+          ],
+          [],
+          [],
+          [],
+          []
+        ],
+        "raw": [
+          "09:00–20:00",
+          "09:30–17:00",
+          "09:30–17:00",
+          "Closed",
+          "Closed",
+          "Closed",
+          "Closed"
+        ]
+      }
+    ],
+    "closures": [],
+    "footnotes": []
+  },
+  "kinsella": {
+    "key": "kinsella",
+    "url": "https://www.tcd.ie/library/opening-hours/kinsella-hall/",
+    "fetchedAt": "2026-12-08T11:53:14.651Z",
+    "pageUpdated": "30 October 2026",
+    "periods": [
+      {
+        "label": "Opening hours until further notice. Closed for the winter break from 16:00 on 23 December; re-opening from 9:30 on 4 January",
+        "from": null,
+        "to": null,
+        "days": [
+          [
+            [
+              0,
+              1440
+            ]
+          ],
+          [
+            [
+              0,
+              1440
+            ]
+          ],
+          [
+            [
+              0,
+              1440
+            ]
+          ],
+          [
+            [
+              0,
+              1440
+            ]
+          ],
+          [
+            [
+              0,
+              1440
+            ]
+          ],
+          [
+            [
+              0,
+              1440
+            ]
+          ],
+          [
+            [
+              0,
+              1440
+            ]
+          ]
+        ],
+        "raw": [
+          "24 hours",
+          "24 hours",
+          "24 hours",
+          "24 hours",
+          "24 hours",
+          "24 hours",
+          "24 hours"
+        ]
+      }
+    ],
+    "closures": [
+      {
+        "from": "2026-12-23T16:00",
+        "to": "2027-01-04T09:30",
+        "label": "Closed for the winter break from 16:00 on 23 December; re-opening from 9:30 on 4 January"
+      }
+    ],
+    "footnotes": []
+  },
+  "reading1937": {
+    "key": "reading1937",
+    "url": "https://www.tcd.ie/library/opening-hours/1937/",
+    "fetchedAt": "2026-12-08T11:53:15.951Z",
+    "pageUpdated": "7 December 2026",
+    "periods": [
+      {
+        "label": "Opening hours until further notice. Closed for the winter break from 16:00 on 23 December; re-opening from 9:30 on 4 January",
+        "from": null,
+        "to": null,
+        "days": [
+          [
+            [
+              0,
+              1440
+            ]
+          ],
+          [
+            [
+              0,
+              1440
+            ]
+          ],
+          [
+            [
+              0,
+              1440
+            ]
+          ],
+          [
+            [
+              0,
+              1440
+            ]
+          ],
+          [
+            [
+              0,
+              1440
+            ]
+          ],
+          [
+            [
+              0,
+              1440
+            ]
+          ],
+          [
+            [
+              0,
+              1440
+            ]
+          ]
+        ],
+        "raw": [
+          "24 hours",
+          "24 hours",
+          "24 hours",
+          "24 hours",
+          "24 hours",
+          "24 hours",
+          "24 hours"
+        ]
+      }
+    ],
+    "closures": [
+      {
+        "from": "2026-12-23T16:00",
+        "to": "2027-01-04T09:30",
+        "label": "Closed for the winter break from 16:00 on 23 December; re-opening from 9:30 on 4 January"
+      }
+    ],
+    "footnotes": []
+  },
+  "maplibrary": {
+    "key": "maplibrary",
+    "url": "https://www.tcd.ie/library/opening-hours/map-library/",
+    "fetchedAt": "2026-12-08T11:53:16.999Z",
+    "pageUpdated": "30 October 2026",
+    "periods": [
+      {
+        "label": "Opening hours until further notice. Closed from Thursday 24 December to Sunday 3 January inclusive",
+        "from": null,
+        "to": null,
+        "days": [
+          [
+            [
+              600,
+              960
+            ]
+          ],
+          [
+            [
+              600,
+              960
+            ]
+          ],
+          [
+            [
+              600,
+              960
+            ]
+          ],
+          [
+            [
+              600,
+              960
+            ]
+          ],
+          [],
+          [],
+          []
+        ],
+        "raw": [
+          "10:00–16:00",
+          "10:00–16:00",
+          "10:00–16:00",
+          "10:00–16:00",
+          "By Appointment Only",
+          "Closed",
+          "Closed"
+        ]
+      }
+    ],
+    "closures": [
+      {
+        "from": "2026-12-24T00:00",
+        "to": "2027-01-04T00:00",
+        "label": "Closed from Thursday 24 December to Sunday 3 January inclusive"
+      }
+    ],
+    "footnotes": [
+      "Please e-mail map.library@tcd.ie to arrange an appointment"
+    ]
+  }
+}

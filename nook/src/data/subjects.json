@@ -1,0 +1,428 @@
+[
+ {
+  "subject": "African Languages",
+  "library": "Ussher",
+  "floor": 3,
+  "dewey": "892 – 893"
+ },
+ {
+  "subject": "Agriculture",
+  "library": "Hamilton",
+  "floor": null,
+  "dewey": "630 – 639"
+ },
+ {
+  "subject": "Ancient History",
+  "library": "Ussher",
+  "floor": 4,
+  "dewey": "930 – 939"
+ },
+ {
+  "subject": "Archaeology",
+  "library": "Ussher",
+  "floor": 4,
+  "dewey": "913"
+ },
+ {
+  "subject": "Arts, Science and Inclusive Applied Practice and Education",
+  "library": "Lecky",
+  "floor": 1,
+  "dewey": ""
+ },
+ {
+  "subject": "Asian Studies",
+  "library": "Ussher",
+  "floor": 3,
+  "dewey": "895"
+ },
+ {
+  "subject": "Astronomy",
+  "library": "Hamilton",
+  "floor": null,
+  "dewey": "520 – 526"
+ },
+ {
+  "subject": "Biology",
+  "library": "Hamilton",
+  "floor": null,
+  "dewey": "570, 574 – 575"
+ },
+ {
+  "subject": "Biology",
+  "library": "John Stearne",
+  "floor": null,
+  "dewey": "570, 574 – 575"
+ },
+ {
+  "subject": "Botany",
+  "library": "Hamilton",
+  "floor": null,
+  "dewey": "580 – 589"
+ },
+ {
+  "subject": "Building",
+  "library": "Hamilton",
+  "floor": null,
+  "dewey": "690 – 693"
+ },
+ {
+  "subject": "Business",
+  "library": "Lecky",
+  "floor": 1,
+  "dewey": "650 – 659"
+ },
+ {
+  "subject": "Chemical Engineering",
+  "library": "Hamilton",
+  "floor": null,
+  "dewey": "660 – 669"
+ },
+ {
+  "subject": "Chemistry",
+  "library": "Hamilton",
+  "floor": null,
+  "dewey": "540 – 548"
+ },
+ {
+  "subject": "Classics",
+  "library": "Ussher",
+  "floor": 4,
+  "dewey": "870 – 889"
+ },
+ {
+  "subject": "Commerce",
+  "library": "Lecky",
+  "floor": 1,
+  "dewey": "380 – 389"
+ },
+ {
+  "subject": "Computer Science",
+  "library": "Hamilton",
+  "floor": null,
+  "dewey": "500 – 500.5"
+ },
+ {
+  "subject": "Criminology",
+  "library": "Lecky",
+  "floor": 1,
+  "dewey": "364 – 369"
+ },
+ {
+  "subject": "Deaf Studies",
+  "library": "Ussher",
+  "floor": 1,
+  "dewey": "8p19"
+ },
+ {
+  "subject": "Drama and Theatre Studies, and Film",
+  "library": "Ussher",
+  "floor": 1,
+  "dewey": "790 – 792"
+ },
+ {
+  "subject": "DVDs",
+  "library": "Ussher",
+  "floor": 1,
+  "dewey": ""
+ },
+ {
+  "subject": "Economics",
+  "library": "Lecky",
+  "floor": 1,
+  "dewey": "330 – 339"
+ },
+ {
+  "subject": "Education",
+  "library": "Lecky",
+  "floor": 1,
+  "dewey": "370 – 379"
+ },
+ {
+  "subject": "Engineering",
+  "library": "Hamilton",
+  "floor": null,
+  "dewey": "620 – 629"
+ },
+ {
+  "subject": "English",
+  "library": "Ussher",
+  "floor": 1,
+  "dewey": "800 – 829"
+ },
+ {
+  "subject": "French",
+  "library": "Ussher",
+  "floor": 2,
+  "dewey": "840 – 849"
+ },
+ {
+  "subject": "General Reference",
+  "library": "Boland",
+  "floor": 1,
+  "dewey": ""
+ },
+ {
+  "subject": "Geography",
+  "library": "Lecky",
+  "floor": 1,
+  "dewey": "910 – 919 (except 913)"
+ },
+ {
+  "subject": "Geology",
+  "library": "Lecky",
+  "floor": 1,
+  "dewey": "550 – 559"
+ },
+ {
+  "subject": "Germanic Studies",
+  "library": "Ussher",
+  "floor": 3,
+  "dewey": "830 – 839"
+ },
+ {
+  "subject": "Hispanic Studies",
+  "library": "Ussher",
+  "floor": 3,
+  "dewey": "860 – 869"
+ },
+ {
+  "subject": "History",
+  "library": "Boland",
+  "floor": 2,
+  "dewey": "900 – 909, 940 – 999"
+ },
+ {
+  "subject": "History of Art and Architecture",
+  "library": "Ussher",
+  "floor": 2,
+  "dewey": "700 – 779"
+ },
+ {
+  "subject": "Hungarian",
+  "library": "Ussher",
+  "floor": 3,
+  "dewey": "894"
+ },
+ {
+  "subject": "Indo-European Languages",
+  "library": "Ussher",
+  "floor": 3,
+  "dewey": "890 – 891.5"
+ },
+ {
+  "subject": "Irish and Celtic Languages",
+  "library": "Ussher",
+  "floor": 3,
+  "dewey": "891.6"
+ },
+ {
+  "subject": "Irish Writing (in English) – HIB",
+  "library": "Ussher",
+  "floor": 1,
+  "dewey": "800 – 829"
+ },
+ {
+  "subject": "Italian",
+  "library": "Ussher",
+  "floor": 3,
+  "dewey": "850 – 859"
+ },
+ {
+  "subject": "Law",
+  "library": "Boland",
+  "floor": 1,
+  "dewey": "340 – 349"
+ },
+ {
+  "subject": "Law Periodicals",
+  "library": "Boland",
+  "floor": 1,
+  "dewey": ""
+ },
+ {
+  "subject": "Law Reports",
+  "library": "Boland",
+  "floor": 1,
+  "dewey": ""
+ },
+ {
+  "subject": "Linguistics",
+  "library": "Ussher",
+  "floor": 1,
+  "dewey": "8p00 – 8p18"
+ },
+ {
+  "subject": "Manufacturing",
+  "library": "Hamilton",
+  "floor": null,
+  "dewey": "670 – 679"
+ },
+ {
+  "subject": "Mathematics",
+  "library": "Hamilton",
+  "floor": null,
+  "dewey": "510 – 519"
+ },
+ {
+  "subject": "Medicine",
+  "library": "Hamilton",
+  "floor": null,
+  "dewey": "610 – 619"
+ },
+ {
+  "subject": "Medicine",
+  "library": "John Stearne",
+  "floor": null,
+  "dewey": "610 – 619"
+ },
+ {
+  "subject": "Music",
+  "library": "Ussher",
+  "floor": 2,
+  "dewey": "780 – 789"
+ },
+ {
+  "subject": "Music CDs",
+  "library": "Ussher",
+  "floor": 2,
+  "dewey": ""
+ },
+ {
+  "subject": "Natural Science",
+  "library": "Hamilton",
+  "floor": null,
+  "dewey": "508"
+ },
+ {
+  "subject": "Nursing",
+  "library": "John Stearne",
+  "floor": null,
+  "dewey": "610.73"
+ },
+ {
+  "subject": "Nursing & Midwifery",
+  "library": "Boland",
+  "floor": 1,
+  "dewey": "610.73"
+ },
+ {
+  "subject": "Official Publications",
+  "library": "Boland",
+  "floor": 1,
+  "dewey": ""
+ },
+ {
+  "subject": "Periodicals",
+  "library": "Boland",
+  "floor": 1,
+  "dewey": ""
+ },
+ {
+  "subject": "Periodicals",
+  "library": "John Stearne",
+  "floor": null,
+  "dewey": ""
+ },
+ {
+  "subject": "Philosophy",
+  "library": "John Stearne",
+  "floor": null,
+  "dewey": "100 – 199 (except 150 – 159)"
+ },
+ {
+  "subject": "Philosophy",
+  "library": "Ussher",
+  "floor": 4,
+  "dewey": "100 – 199 (except 150 – 159)"
+ },
+ {
+  "subject": "Physics",
+  "library": "Hamilton",
+  "floor": null,
+  "dewey": "530 – 539"
+ },
+ {
+  "subject": "Political Science",
+  "library": "Lecky",
+  "floor": 2,
+  "dewey": "320 – 329"
+ },
+ {
+  "subject": "Psychology",
+  "library": "Boland",
+  "floor": 2,
+  "dewey": "150 – 159"
+ },
+ {
+  "subject": "Psychology",
+  "library": "John Stearne",
+  "floor": null,
+  "dewey": "150 – 159"
+ },
+ {
+  "subject": "Public Administration",
+  "library": "Lecky",
+  "floor": 1,
+  "dewey": "350 – 359"
+ },
+ {
+  "subject": "Reference",
+  "library": "John Stearne",
+  "floor": null,
+  "dewey": ""
+ },
+ {
+  "subject": "Religions and Theology",
+  "library": "Ussher",
+  "floor": 5,
+  "dewey": "200 – 299"
+ },
+ {
+  "subject": "Russian and Slavonic Studies",
+  "library": "Ussher",
+  "floor": 3,
+  "dewey": "891.7"
+ },
+ {
+  "subject": "Social Statistics",
+  "library": "John Stearne",
+  "floor": null,
+  "dewey": "310 – 319"
+ },
+ {
+  "subject": "Social Statistics",
+  "library": "Lecky",
+  "floor": 2,
+  "dewey": "310 – 319"
+ },
+ {
+  "subject": "Social Studies",
+  "library": "Lecky",
+  "floor": 1,
+  "dewey": "360 – 363"
+ },
+ {
+  "subject": "Sociology",
+  "library": "John Stearne",
+  "floor": null,
+  "dewey": "301 – 309"
+ },
+ {
+  "subject": "Sociology",
+  "library": "Lecky",
+  "floor": 2,
+  "dewey": "300 – 309"
+ },
+ {
+  "subject": "Technology",
+  "library": "Hamilton",
+  "floor": null,
+  "dewey": "600 – 609"
+ },
+ {
+  "subject": "Zoology",
+  "library": "Hamilton",
+  "floor": null,
+  "dewey": "590 – 599"
+ }
+]

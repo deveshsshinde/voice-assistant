@@ -1,0 +1,247 @@
+{
+ "22": {
+  "id": "22",
+  "name": "Dining Hall",
+  "lat": 53.344928,
+  "lng": -6.257768,
+  "stepFree": "All levels"
+ },
+ "23": {
+  "id": "23",
+  "name": "G.M.B.",
+  "lat": 53.344732,
+  "lng": -6.25681,
+  "stepFree": "Ground floor only"
+ },
+ "40": {
+  "id": "40",
+  "name": "Printing House",
+  "lat": 53.34477,
+  "lng": -6.25589,
+  "stepFree": "Ground floor only"
+ },
+ "55": {
+  "id": "55",
+  "name": "Eavan Boland Library",
+  "lat": 53.343746,
+  "lng": -6.255976,
+  "stepFree": "All levels"
+ },
+ "56": {
+  "id": "56",
+  "name": "Old Library",
+  "lat": 53.343858,
+  "lng": -6.256877,
+  "stepFree": "All levels"
+ },
+ "57": {
+  "id": "57",
+  "name": "1937 Reading Room",
+  "lat": 53.344025,
+  "lng": -6.257661,
+  "stepFree": "Inaccessible"
+ },
+ "58": {
+  "id": "58",
+  "name": "Arts Building",
+  "lat": 53.343432,
+  "lng": -6.257363,
+  "stepFree": "All levels"
+ },
+ "195": {
+  "id": "195",
+  "name": "Hamilton Building",
+  "lat": 53.343269,
+  "lng": -6.250561,
+  "stepFree": "All levels"
+ },
+ "246": {
+  "id": "246",
+  "name": "Ussher Library",
+  "lat": 53.343308,
+  "lng": -6.25622,
+  "stepFree": "All levels"
+ },
+ "7000": {
+  "id": "7000",
+  "name": "Trinity Business School",
+  "lat": 53.344583,
+  "lng": -6.252353,
+  "stepFree": null
+ },
+ "226": {
+  "id": "226",
+  "name": "Goldsmith Hall",
+  "lat": 53.343913,
+  "lng": -6.24871,
+  "stepFree": "All levels"
+ },
+ "260": {
+  "id": "260",
+  "name": "Trinity Biomedical Sciences Institute Building",
+  "lat": 53.343669,
+  "lng": -6.247433,
+  "stepFree": "All levels"
+ },
+ "199": {
+  "id": "199",
+  "name": "Aras an Phiarsaigh",
+  "lat": 53.344897,
+  "lng": -6.254987,
+  "stepFree": "All levels"
+ },
+ "194": {
+  "id": "194",
+  "name": "O Reilly Institute",
+  "lat": 53.343538,
+  "lng": -6.250389,
+  "stepFree": "All levels"
+ },
+ "253": {
+  "id": "253",
+  "name": "Fitzgerald Building (Physics)",
+  "lat": 53.343553,
+  "lng": -6.252109,
+  "stepFree": "Inaccessible"
+ },
+ "243": {
+  "id": "243",
+  "name": "SNIAM, Sami Nasr Institute of Advanced Materials (Physics)",
+  "lat": 53.343818,
+  "lng": -6.251784,
+  "stepFree": "All levels"
+ },
+ "251": {
+  "id": "251",
+  "name": "Sport Centre",
+  "lat": 53.343805,
+  "lng": -6.249775,
+  "stepFree": "All levels"
+ },
+ "13": {
+  "id": "13",
+  "name": "House 6",
+  "lat": 53.344625,
+  "lng": -6.258811,
+  "stepFree": "Ground floor only"
+ },
+ "14": {
+  "id": "14",
+  "name": "House 7",
+  "lat": 53.344715,
+  "lng": -6.258809,
+  "stepFree": "Ground floor only"
+ },
+ "5010": {
+  "id": "5010",
+  "name": "College Park",
+  "lat": 53.343063,
+  "lng": -6.254281,
+  "stepFree": null
+ },
+ "5007": {
+  "id": "5007",
+  "name": "Fellows' Square",
+  "lat": 53.343655,
+  "lng": -6.256875,
+  "stepFree": null
+ },
+ "5012": {
+  "id": "5012",
+  "name": "Parliament Square",
+  "lat": 53.344438,
+  "lng": -6.258492,
+  "stepFree": null
+ },
+ "5013": {
+  "id": "5013",
+  "name": "Physics Lawn/Square",
+  "lat": 53.343349,
+  "lng": -6.252208,
+  "stepFree": null
+ },
+ "205": {
+  "id": "205",
+  "name": "Trinity Centre",
+  "lat": 53.343905,
+  "lng": -6.253801,
+  "stepFree": "All levels"
+ },
+ "247": {
+  "id": "247",
+  "name": "School of Nursing and Midwifery - D'Olier Street",
+  "lat": 53.346504,
+  "lng": -6.25798,
+  "stepFree": "All levels"
+ },
+ "224": {
+  "id": "224",
+  "name": "5/6 Foster Place",
+  "lat": 53.344609,
+  "lng": -6.261156,
+  "stepFree": "Inaccessible"
+ },
+ "238": {
+  "id": "238",
+  "name": "3/4 Foster Place",
+  "lat": 53.344757,
+  "lng": -6.261196,
+  "stepFree": "Inaccessible"
+ },
+ "254": {
+  "id": "254",
+  "name": "PAC Hut",
+  "lat": 53.343784,
+  "lng": -6.251886,
+  "stepFree": "Inaccessible"
+ },
+ "249": {
+  "id": "249",
+  "name": "Lloyd Institute",
+  "lat": 53.343806,
+  "lng": -6.250802,
+  "stepFree": "All levels"
+ },
+ "250": {
+  "id": "250",
+  "name": "Naughton Institute",
+  "lat": 53.343994,
+  "lng": -6.250392,
+  "stepFree": "All levels"
+ },
+ "148": {
+  "id": "148",
+  "name": "St James's Hospital",
+  "lat": 53.339893,
+  "lng": -6.29478,
+  "stepFree": "All levels"
+ },
+ "181": {
+  "id": "181",
+  "name": "Student Health",
+  "lat": 53.34451,
+  "lng": -6.253568,
+  "stepFree": "Accessible"
+ },
+ "7001": {
+  "id": "7001",
+  "name": "Printing House Square",
+  "lat": 53.345033,
+  "lng": -6.255479,
+  "stepFree": null
+ },
+ "45": {
+  "id": "45",
+  "name": "House 30",
+  "lat": 53.344823,
+  "lng": -6.257272,
+  "stepFree": "Inaccessible"
+ },
+ "5006": {
+  "id": "5006",
+  "name": "New Square",
+  "lat": 53.344313,
+  "lng": -6.255322,
+  "stepFree": null
+ }
+}
