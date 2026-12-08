@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { CALENDAR_SOURCE } from '../data/calendar';
 import { CATEGORY_LABEL, NOISE_HELP, NOISE_LABEL, type Space } from '../data/types';
 import type { Status } from '../hours/status';
@@ -209,5 +209,45 @@ export function CalendarNote() {
         Calendar
       </a>
     </p>
+  );
+}
+
+/** Share a link to a space: the native share sheet where there is one, otherwise copy the link. */
+export function ShareButton({ space }: { space: Space }) {
+  const [msg, setMsg] = useState('');
+  const url = `${window.location.origin}${window.location.pathname}#/space/${space.id}`;
+  const flash = (m: string) => {
+    setMsg(m);
+    window.setTimeout(() => setMsg(''), 2500);
+  };
+  const onClick = async () => {
+    const data = { title: `${space.name} · Nook`, text: `${space.name}: ${space.where}`, url };
+    try {
+      if (navigator.share && (!navigator.canShare || navigator.canShare(data))) {
+        await navigator.share(data);
+        return;
+      }
+    } catch (e) {
+      if ((e as Error).name === 'AbortError') return;
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      flash('Link copied');
+    } catch {
+      flash('Couldn’t copy: ' + url);
+    }
+  };
+  return (
+    <>
+      <button type="button" className="btn" onClick={onClick}>
+        <svg width={18} height={18} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+          <path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13" />
+        </svg>
+        Share
+      </button>
+      <span className="share-msg muted small" role="status" aria-live="polite">
+        {msg}
+      </span>
+    </>
   );
 }

@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import { Component, lazy, Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useMediaQuery, useRoute } from './lib/hooks';
 import { useApp } from './state';
 import { IconBook, IconInfo, IconList, IconMap, IconMoon, IconSpark, IconUser, Logo } from './ui/icons';
@@ -10,8 +10,24 @@ import { ProfileDialog } from './views/ProfileDialog';
 import { SpaceDetail } from './views/SpaceDetail';
 import { SpacesView } from './views/SpacesView';
 
-const MapView = lazy(() => import('./views/MapView').then((m) => ({ default: m.MapView })));
+const loadMap = () => import('./views/MapView');
+const MapView = lazy(() => loadMap().then((m) => ({ default: m.MapView })));
 const mapFallback = <div className="map-loading">Loading map…</div>;
+
+/** Keeps the rest of the app working if the map can't load (e.g. offline before it was ever opened). */
+class MapBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  render() {
+    return this.state.failed ? (
+      <div className="map-loading">The map couldn’t load. Check your connection; everything else still works.</div>
+    ) : (
+      this.props.children
+    );
+  }
+}
 
 const TABS = [
   { id: '', label: 'Spaces', icon: IconList },
@@ -60,6 +76,13 @@ export default function App() {
     }
   }, [page, arg, isDetail, routeKey]);
 
+  // Fetch the map code in the background once the list is on screen, so it is ready (and cached for
+  // offline use) before anyone taps Map.
+  useEffect(() => {
+    const t = window.setTimeout(() => void loadMap().catch(() => {}), 1500);
+    return () => window.clearTimeout(t);
+  }, []);
+
   const back = useCallback(() => {
     if (window.history.length > 1) window.history.back();
     else go(lastList.current);
@@ -75,9 +98,11 @@ export default function App() {
   else if (tab === 'books') content = <BooksView />;
   else if (tab === 'map')
     content = (
-      <Suspense fallback={mapFallback}>
-        <MapView />
-      </Suspense>
+      <MapBoundary>
+        <Suspense fallback={mapFallback}>
+          <MapView />
+        </Suspense>
+      </MapBoundary>
     );
   else content = <SpacesView />;
 
@@ -146,9 +171,11 @@ export default function App() {
 
       {showMapPane && (
         <aside className="map-pane" aria-label="Map">
-          <Suspense fallback={mapFallback}>
-            <MapView selected={isDetail ? arg : undefined} onSelect={onSelect} />
-          </Suspense>
+          <MapBoundary>
+            <Suspense fallback={mapFallback}>
+              <MapView selected={isDetail ? arg : undefined} onSelect={onSelect} />
+            </Suspense>
+          </MapBoundary>
         </aside>
       )}
 

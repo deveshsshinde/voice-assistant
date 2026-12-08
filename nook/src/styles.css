@@ -381,7 +381,7 @@ h1, h2, h3 { margin: 0; line-height: 1.2; }
 .warn-note { margin: 0 0 12px; padding: 10px 12px; border-radius: 10px; background: var(--lamp-soft); color: var(--warn-ink); border: 1px solid var(--warn-line); font-size: 14px; }
 .gates.dim { opacity: .55; }
 .marker.cluster { border-style: double; border-width: 4px; }
-.map-loading { display: grid; place-items: center; height: 100%; min-height: 300px; color: var(--muted); background: var(--paper); font-size: 14px; }
+.map-loading { display: grid; place-items: center; text-align: center; padding: 20px; height: 100%; min-height: 300px; color: var(--muted); background: var(--paper); font-size: 14px; }
 .map-notiles { position: absolute; left: 50%; top: 64px; transform: translateX(-50%); z-index: 500; margin: 0; padding: 6px 12px; border-radius: 999px; background: var(--glass); color: var(--muted); font-size: 12.5px; box-shadow: 0 1px 4px rgba(0,0,0,.15); white-space: nowrap; max-width: calc(100% - 24px); overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 999px) {
   .chips { mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); padding-right: 24px; }
@@ -431,8 +431,8 @@ h1:focus, .main:focus { outline: none; }
   .hero.night { background: linear-gradient(135deg, #0c1322, #1d2a45); }
   .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.9); }
   .leaflet-bar a, .leaflet-bar a:hover { background: var(--card); color: var(--ink); border-color: var(--line); }
-  .leaflet-control-attribution { background: rgba(16, 21, 29, 0.8) !important; color: var(--muted); }
-  .leaflet-control-attribution a { color: var(--accent); }
+  .map .leaflet-control-attribution { background: rgba(16, 21, 29, 0.85) !important; color: var(--muted) !important; }
+  .map .leaflet-control-attribution a { color: var(--accent) !important; }
   .marker { background: var(--card); }
   .marker.m-closed { opacity: 0.9; }
   .dialog { background: var(--card); color: var(--ink); }
@@ -440,3 +440,4 @@ h1:focus, .main:focus { outline: none; }
   input, select { color: var(--ink); }
 }
 .map.leaflet-container { background: var(--map-bg); }
+.share-msg { align-self: center; overflow-wrap: anywhere; }

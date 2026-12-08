@@ -5,7 +5,7 @@ import { LIBRARY_PAGES } from '../hours/parse';
 import { directionsUrl, fmtDistance, walkMinutes, BUILDINGS } from '../lib/geo';
 import { canUse } from '../lib/match';
 import { useApp } from '../state';
-import { CategoryGlyph, EmptyState, FavButton, NoiseBadge, StatusPill, Tag } from '../ui/components';
+import { CategoryGlyph, EmptyState, FavButton, NoiseBadge, ShareButton, StatusPill, Tag } from '../ui/components';
 import { IconBack, IconCalendar, IconCheck, IconClock, IconExternal, IconInfo, IconPin, IconX } from '../ui/icons';
 
 function Fact({ ok, children }: { ok: boolean | null; children: React.ReactNode }) {
@@ -124,6 +124,7 @@ export function SpaceDetail({ id, onBack }: { id: string; onBack: () => void }) 
         <a className="btn" href={directionsUrl(space)} target="_blank" rel="noreferrer">
           <IconPin size={18} /> Walking directions
         </a>
+        <ShareButton space={space} />
         {space.senseMap && (
           <a className="btn" href={space.senseMap} target="_blank" rel="noreferrer">
             <IconExternal size={18} /> TCD Sense Map
