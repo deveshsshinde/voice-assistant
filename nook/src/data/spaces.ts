@@ -393,6 +393,7 @@ export const SPACES: Space[] = [
     description:
       'A historic, high-ceilinged reading room on Front Square, open around the clock to postgraduates. It has its own kitchen for the 2 a.m. coffee.',
     hours: { kind: 'library', key: 'reading1937' },
+    bookable: { url: 'https://tcd-ie.libcal.com/reserve/1937rr', label: 'Book a 1937 Reading Room space' },
     senseMap: SENSE('1937-reading-room-study-space'),
     sources: [SRC.hours1937, SRC.newStudents, SRC.senseSpaces, SRC.campusMap],
   },
