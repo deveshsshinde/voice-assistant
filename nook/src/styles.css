@@ -81,7 +81,7 @@ h1, h2, h3 { margin: 0; line-height: 1.2; }
 .brand { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; min-width: 0; }
 .brand .brand-text { display: flex; flex-direction: column; min-width: 0; }
 .brand-name { font-family: var(--serif); font-size: 1.45rem; font-weight: 700; letter-spacing: 0.01em; line-height: 1; }
-.brand-sub { font-size: 0.72rem; opacity: 0.75; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand-sub { font-size: 0.72rem; color: #e6f0f8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .top-actions { display: flex; align-items: center; gap: 4px; }
 .topbar .icon-btn { color: #ffffff; }
 .topbar .icon-btn:hover { background: rgba(255, 255, 255, 0.1); }
@@ -458,7 +458,7 @@ h1:focus, .main:focus { outline: none; }
 .explore-links strong { color: var(--accent-ink); }
 
 /* ───────────── Cool spots ───────────── */
-.map-btn.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+.map-btn.on { background: var(--accent); color: var(--paper); border-color: var(--accent); }
 .marker.spot { border-radius: 10px; }
 .spot-glyph {
   flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
