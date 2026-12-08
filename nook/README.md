@@ -2,8 +2,11 @@
 
 Nook is an **unofficial** study-space finder for Trinity College Dublin, in the
 spirit of Cambridge's [Spacefinder](https://spacefinder.lib.cam.ac.uk/) and Leeds'
-[Spacefinder](https://spacefinder.leeds.ac.uk/). Trinity has no equivalent tool.
+[Spacefinder](https://spacefinder.leeds.ac.uk/), brought to Trinity.
 Nook answers one question: *where can I study right now, the way I like to study?*
+
+**Live:** https://nook-tcd-devesh-b5f1.vercel.app ·
+**Demo video (5 min):** https://nook-tcd-devesh-b5f1.vercel.app/demo/nook-demo.mp4
 
 ## Features
 
@@ -124,6 +127,14 @@ All facts come from public tcd.ie pages, and each space links its own sources:
   (cool spots and how to book them)
 - Campus plan: © OpenStreetMap contributors, available under the Open Database
   Licence (ODbL)
+
+## How it was built
+
+Nook was built with Claude Code, from planning to deployment: the React and
+TypeScript app, the hand-written API in `server/`, the scraper that parses the
+Library's opening-hours pages, the campus plan pipeline
+(`scripts/fetch-campus.mjs`), the unit and browser tests, and the Vercel
+deployment. Every fact in the app links back to the tcd.ie page it came from.
 
 ## Disclaimer
 

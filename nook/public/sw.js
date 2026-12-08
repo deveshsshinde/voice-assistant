@@ -1,5 +1,5 @@
 /* Nook service worker: the app works offline with the last hours it saw. */
-const VERSION = 'nook-v2';
+const VERSION = 'nook-v3';
 const SHELL = ['/', '/index.html', '/favicon.svg', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png'];
 
 self.addEventListener('install', (e) => {
@@ -40,6 +40,8 @@ async function cacheFirst(req) {
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== self.location.origin) return;
+  // The demo video is large and streamed in ranges: leave it to the browser.
+  if (url.pathname.startsWith('/demo/')) return;
   // Hashed build files never change: serve them from the cache.
   if (url.pathname.startsWith('/assets/')) return e.respondWith(cacheFirst(e.request));
   // Pages and live hours: fresh when online, last copy when offline.
