@@ -88,7 +88,19 @@ export function AboutView() {
           (College closures and exam sessions); Irish public holidays from the statutory rules
         </li>
         <li>
-          Map tiles © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors
+          <a href="https://www.tcd.ie/library/using-library/360.php" target="_blank" rel="noreferrer">
+            Library Virtual Tours &amp; 3D Floorplans
+          </a>{' '}
+          (the 3D plans and 360° tours linked from each space)
+        </li>
+        <li>
+          Cool spots: each one links the official page it comes from, such as Visit Trinity, the Douglas Hyde
+          Gallery, Trinity Sport and the Long Room Hub
+        </li>
+        <li>
+          Map tiles and the campus plan (buildings, lawns, paths) ©{' '}
+          <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, under the Open Database
+          Licence
         </li>
       </ul>
       <p className="muted small">
@@ -101,7 +113,8 @@ export function AboutView() {
         Nook is an independent student project. It is <strong>not</strong> an official Trinity College Dublin service
         and is not endorsed by the University or its Library. Opening hours and rules can change at short notice:
         the official pages always take precedence. Your saved spaces and preferences stay on your device. Nook has no
-        accounts and does no tracking.
+        accounts and does no tracking. If you report how busy a space is, the space, the level, the time and a
+        one-way salted hash used for rate limiting are kept for three hours; your IP address itself is never stored.
       </p>
     </div>
   );

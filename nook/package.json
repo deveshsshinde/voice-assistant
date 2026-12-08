@@ -23,7 +23,6 @@
     "@types/leaflet": "^1.9.23",
     "@types/react": "^18.3.32",
     "@types/react-dom": "^18.3.7",
-    "@vercel/node": "^37.0.0",
     "@vitejs/plugin-react": "^4.7.0",
     "typescript": "^5.9.3",
     "vite": "^5.4.21",
