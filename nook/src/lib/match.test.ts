@@ -149,3 +149,19 @@ describe('search ranking', () => {
     expect(nameScore(SPACE_BY_ID['ussher-upper'], 'kinsella')).toBe(0);
   });
 });
+
+describe('last entry', () => {
+  it('spaces past last entry rank below enterable ones and drop out of "Open now"', async () => {
+    const { defaultRank, canEnterNow, applyFilters: af, EMPTY_FILTERS: E } = await import('./match');
+    const schedules = snapshot as unknown as Record<string, LibrarySchedule>;
+    const t = new Date('2026-12-08T21:50:00Z');
+    const boland = computeStatus(SPACE_BY_ID['boland-reading-rooms'].hours, schedules, t);
+    const kinsella = computeStatus(SPACE_BY_ID['kinsella-hall'].hours, schedules, t);
+    expect(boland.noEntry).toBe(true);
+    expect(canEnterNow(boland)).toBe(false);
+    expect(canEnterNow(kinsella)).toBe(true);
+    const listedOpen = { state: 'open', confidence: 'listed', label: '', detail: '', minutesLeft: 5 } as const;
+    expect(defaultRank({ status: listedOpen }, { status: boland })).toBeLessThan(0);
+    expect(af(SPACE_BY_ID['boland-reading-rooms'], { ...E, openNow: true }, boland)).toBe(false);
+  });
+});

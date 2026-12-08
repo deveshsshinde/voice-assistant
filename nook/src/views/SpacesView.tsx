@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { SPACES } from '../data/spaces';
 import type { Noise } from '../data/types';
 import { useStored } from '../lib/hooks';
-import { applyFilters, canUse, defaultRank, EMPTY_FILTERS, nameScore, NEED_LABEL, type Filters, type Need } from '../lib/match';
+import { applyFilters, canEnterNow, canUse, defaultRank, EMPTY_FILTERS, nameScore, NEED_LABEL, type Filters, type Need } from '../lib/match';
 import { useApp } from '../state';
 import { CalendarNote, Chip, EmptyState, SpaceCard } from '../ui/components';
 import { IconLocate, IconSearch, IconX } from '../ui/icons';
@@ -52,7 +52,8 @@ export function SpacesView() {
     return rows;
   }, [allowed, f, onlySaved, favs, sort, geo.status, statusOf, distanceTo]);
 
-  const openCount = allowed.filter((s) => statusOf(s).state === 'open').length;
+  // "Open" here means you can walk in now: spaces past their last-entry time don't count.
+  const openCount = allowed.filter((s) => canEnterNow(statusOf(s))).length;
   const active = f.q || f.openNow || f.noise.length || f.needs.length || f.campus.length || onlySaved;
 
   return (

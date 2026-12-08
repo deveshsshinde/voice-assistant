@@ -1,7 +1,7 @@
 import { SPACES } from '../data/spaces';
 import { GATE_MODE_LABEL, GATES, gateState } from '../data/gates';
 import { fmtTime } from '../hours/status';
-import { canUse } from '../lib/match';
+import { canEnterNow, canUse } from '../lib/match';
 import { useApp } from '../state';
 import { Section, SpaceCard } from '../ui/components';
 import { IconDoor } from '../ui/icons';
@@ -14,7 +14,7 @@ export function LateView() {
     .filter((s) => !allNight.includes(s))
     .filter((s) => {
       const st = statusOf(s);
-      return st.state === 'open' && st.closesAt !== undefined && (st.closesAt % 1440 >= 21 * 60 || st.closesAt % 1440 < 360);
+      return canEnterNow(st) && st.closesAt !== undefined && (st.closesAt % 1440 >= 21 * 60 || st.closesAt % 1440 < 360);
     })
     .sort((a, b) => (statusOf(b).closesAt ?? 0) - (statusOf(a).closesAt ?? 0));
   const gates = GATES.map((g) => gateState(g, now)).filter((g) => g.mode !== 'key');

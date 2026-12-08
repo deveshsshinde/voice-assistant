@@ -34,6 +34,8 @@ export interface Status {
   minutesLeft?: number;
   minutesUntilOpen?: number;
   closingSoon?: boolean;
+  /** Still open, but past the last-admission time: only people already inside can stay. */
+  noEntry?: boolean;
   /** Absolute Dublin wall-clock minute of the current interval end / next opening. */
   closesAt?: number;
   opensAt?: number;
@@ -263,6 +265,7 @@ function statusInner(
         detail: `Closes at ${fmtTime(current[1] % 1440)}. The Library stops admitting people ${lastAdm} minutes before closing, so you can only stay if you are already inside.`,
         minutesLeft,
         closingSoon: true,
+        noEntry: true,
         closesAt: current[1],
       };
     }

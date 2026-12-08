@@ -84,16 +84,23 @@ export function nameScore(space: Space, q: string): number {
 }
 
 export function applyFilters(space: Space, f: Filters, status: Status): boolean {
-  if (f.openNow && status.state !== 'open') return false;
+  if (f.openNow && !canEnterNow(status)) return false;
   if (f.noise.length && !f.noise.includes(space.noise)) return false;
   if (f.needs.some((n) => !meetsNeed(space, n))) return false;
   if (f.campus.length && !f.campus.includes(space.campus)) return false;
   return matchesQuery(space, f.q);
 }
 
-/** Default ordering: open first (official hours before listed hours), then by how long they stay open. */
+/** Open and still letting people in. */
+export const canEnterNow = (s: Status) => s.state === 'open' && !s.noEntry;
+
+/**
+ * Default ordering: spaces you can walk into now (official hours before listed hours), then ones
+ * past last entry, then closed, then unknown; ties by how long they stay open / how soon they open.
+ */
 export function defaultRank(a: { status: Status }, b: { status: Status }): number {
-  const w = (s: Status) => (s.state === 'open' ? (s.confidence === 'official' ? 0 : 1) : s.state === 'closed' ? 2 : 3);
+  const w = (s: Status) =>
+    s.state === 'open' ? (s.noEntry ? 2 : s.confidence === 'official' ? 0 : 1) : s.state === 'closed' ? 3 : 4;
   const d = w(a.status) - w(b.status);
   if (d) return d;
   if (a.status.state === 'open') return (b.status.minutesLeft ?? 0) - (a.status.minutesLeft ?? 0);
@@ -187,7 +194,10 @@ export function scoreSpace(space: Space, a: QuizAnswers, status: Status, profile
   // Timing.
   const is24 = space.hours.kind === 'library' && (space.hours.key === 'kinsella' || space.hours.key === 'reading1937');
   if (a.when === 'now') {
-    if (status.state === 'open') {
+    if (status.noEntry) {
+      score -= 5;
+      warnings.push(status.label);
+    } else if (status.state === 'open') {
       score += status.confidence === 'official' ? 3 : 2;
       if (status.closingSoon) warnings.push(status.label);
       else reasons.push(status.label);
