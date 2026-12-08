@@ -166,8 +166,10 @@ export function SpaceDetail({ id, onBack }: { id: string; onBack: () => void }) 
             </table>
             {space.hours.kind === 'library' && space.hours.note && <p className="muted small">{space.hours.note}</p>}
             {space.hours.kind === 'weekly' && space.hours.note && <p className="muted small">{space.hours.note}</p>}
-            {space.hours.kind === 'library' && (
-              <p className="muted small">Last admission to Library buildings is 15 minutes before closing.</p>
+            {libKey && hours.schedules[libKey]?.lastAdmissionMins && (
+              <p className="muted small">
+                Last admission is {hours.schedules[libKey]!.lastAdmissionMins} minutes before closing.
+              </p>
             )}
             <HoursSourceLine space={space} />
           </>

@@ -2,7 +2,7 @@
   "complex": {
     "key": "complex",
     "url": "https://www.tcd.ie/library/opening-hours/berkeley-lecky-ussher/",
-    "fetchedAt": "2026-12-08T11:53:11.412Z",
+    "fetchedAt": "2026-12-08T13:13:05.152Z",
     "pageUpdated": "12 November 2026",
     "periods": [
       {
@@ -105,12 +105,14 @@
     "closures": [],
     "footnotes": [
       "The Ussher Library closes in the hour before this closing time - Kinsella Hall reopens shortly after"
-    ]
+    ],
+    "notices": [],
+    "lastAdmissionMins": 15
   },
   "hamilton": {
     "key": "hamilton",
     "url": "https://www.tcd.ie/library/opening-hours/hamilton/",
-    "fetchedAt": "2026-12-08T11:53:12.575Z",
+    "fetchedAt": "2026-12-08T13:13:07.230Z",
     "pageUpdated": "30 October 2026",
     "periods": [
       {
@@ -269,12 +271,14 @@
       }
     ],
     "closures": [],
-    "footnotes": []
+    "footnotes": [],
+    "notices": [],
+    "lastAdmissionMins": 15
   },
   "stearne": {
     "key": "stearne",
     "url": "https://www.tcd.ie/library/opening-hours/john-stearne-medical/",
-    "fetchedAt": "2026-12-08T11:53:13.621Z",
+    "fetchedAt": "2026-12-08T13:13:08.978Z",
     "pageUpdated": "30 October 2026",
     "periods": [
       {
@@ -370,12 +374,13 @@
       }
     ],
     "closures": [],
-    "footnotes": []
+    "footnotes": [],
+    "notices": []
   },
   "kinsella": {
     "key": "kinsella",
     "url": "https://www.tcd.ie/library/opening-hours/kinsella-hall/",
-    "fetchedAt": "2026-12-08T11:53:14.651Z",
+    "fetchedAt": "2026-12-08T13:13:10.962Z",
     "pageUpdated": "30 October 2026",
     "periods": [
       {
@@ -444,12 +449,13 @@
         "label": "Closed for the winter break from 16:00 on 23 December; re-opening from 9:30 on 4 January"
       }
     ],
-    "footnotes": []
+    "footnotes": [],
+    "notices": []
   },
   "reading1937": {
     "key": "reading1937",
     "url": "https://www.tcd.ie/library/opening-hours/1937/",
-    "fetchedAt": "2026-12-08T11:53:15.951Z",
+    "fetchedAt": "2026-12-08T13:13:12.803Z",
     "pageUpdated": "7 December 2026",
     "periods": [
       {
@@ -518,12 +524,13 @@
         "label": "Closed for the winter break from 16:00 on 23 December; re-opening from 9:30 on 4 January"
       }
     ],
-    "footnotes": []
+    "footnotes": [],
+    "notices": []
   },
   "maplibrary": {
     "key": "maplibrary",
     "url": "https://www.tcd.ie/library/opening-hours/map-library/",
-    "fetchedAt": "2026-12-08T11:53:16.999Z",
+    "fetchedAt": "2026-12-08T13:13:14.559Z",
     "pageUpdated": "30 October 2026",
     "periods": [
       {
@@ -579,6 +586,7 @@
     ],
     "footnotes": [
       "Please e-mail map.library@tcd.ie to arrange an appointment"
-    ]
+    ],
+    "notices": []
   }
 }

@@ -254,6 +254,18 @@ function statusInner(
         closesAt: current[1],
       };
     }
+    const lastAdm = spec.kind === 'library' ? schedules[spec.key]?.lastAdmissionMins : undefined;
+    if (lastAdm && minutesLeft <= lastAdm) {
+      return {
+        state: 'open',
+        confidence,
+        label: `Last entry passed · closes ${fmtTime(current[1] % 1440)}`,
+        detail: `Closes at ${fmtTime(current[1] % 1440)}. The Library stops admitting people ${lastAdm} minutes before closing, so you can only stay if you are already inside.`,
+        minutesLeft,
+        closingSoon: true,
+        closesAt: current[1],
+      };
+    }
     const atMidnight = current[1] % 1440 === 0;
     // "until midnight" belongs to the day that is ending, not the next one.
     const when = relDay(atMidnight ? current[1] - 1 : current[1], nowA);
@@ -265,7 +277,9 @@ function statusInner(
       state: 'open',
       confidence,
       label,
-      detail: `Closes at ${clock} ${when} (${humanDuration(minutesLeft)} from now).`,
+      detail:
+        `Closes at ${clock} ${when} (${humanDuration(minutesLeft)} from now).` +
+        (lastAdm ? ` Last entry is ${lastAdm} minutes before closing, at ${fmtTime((current[1] - lastAdm) % 1440)}.` : ''),
       minutesLeft,
       closingSoon,
       closesAt: current[1],

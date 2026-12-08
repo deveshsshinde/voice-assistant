@@ -84,6 +84,15 @@ describe('computeStatus', () => {
     expect(s.closingSoon).toBe(true);
     expect(s.label).toBe('Closes in 30 min');
   });
+  it('last entry: the Library stops admitting 15 minutes before closing', () => {
+    expect(schedules.complex.lastAdmissionMins).toBe(15);
+    expect(computeStatus(complex, schedules, at('2026-12-08T21:30')).detail).toMatch(/Last entry is 15 minutes before closing, at 21:45/);
+    const s = computeStatus(complex, schedules, at('2026-12-08T21:50'));
+    expect(s.state).toBe('open');
+    expect(s.label).toBe('Last entry passed · closes 22:00');
+    // Kinsella's page has no such rule.
+    expect(schedules.kinsella.lastAdmissionMins).toBeUndefined();
+  });
   it('closed at night, opens tomorrow', () => {
     const s = computeStatus(complex, schedules, at('2026-12-08T22:30'));
     expect(s.state).toBe('closed');

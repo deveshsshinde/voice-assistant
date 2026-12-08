@@ -41,6 +41,8 @@ export interface LibrarySchedule {
   footnotes: string[];
   /** Visible "urgent notice"-style banners on the page (e.g. an unexpected closure). */
   notices?: string[];
+  /** "Last admission to the Library is 15 minutes before the Library closes" → 15. */
+  lastAdmissionMins?: number;
 }
 
 export interface YMD {
@@ -224,6 +226,7 @@ export function parseLibraryPage(html: string, key: string, url: string, fetched
     textOf(f[1].replace(/<span class="openinghours-footnote-marker">[\s\S]*?<\/span>/i, '')),
   );
   const upd = /Updated\s+(\d{1,2}\s+[A-Z][a-z]+\s+\d{4})/.exec(bodyText);
+  const lastAdm = /Last admission[^.]{0,60}?(\d{1,3})\s*min(?:ute)?s?\s+before/i.exec(bodyText);
 
   // Hero banners the Library uses for urgent notices, e.g. "Kinsella Hall … will remain closed …".
   const notices: string[] = [];
@@ -244,6 +247,7 @@ export function parseLibraryPage(html: string, key: string, url: string, fetched
     closures,
     footnotes,
     notices,
+    ...(lastAdm ? { lastAdmissionMins: Number(lastAdm[1]) } : {}),
   };
 }
 
