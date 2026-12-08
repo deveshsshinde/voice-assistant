@@ -105,6 +105,7 @@ export function SpacesView() {
         ))}
       </div>
 
+      <h2 className="sr-only">Study spaces</h2>
       <div className="list-toolbar">
         <span className="muted small" aria-live="polite">
           {list.length} {list.length === 1 ? 'space' : 'spaces'}

@@ -45,10 +45,20 @@ export default function App() {
   const tab = isDetail ? lastList.current : page === 'map' && wide ? '' : page;
   if (!isDetail && page !== 'about') lastList.current = tab;
 
+  const routeKey = `${page}/${arg ?? ''}`;
+  const lastRoute = useRef(routeKey);
   useEffect(() => {
     mainRef.current?.scrollTo({ top: 0 });
     if (!isDetail) document.title = 'Nook · Trinity study-space finder';
-  }, [page, arg, isDetail]);
+    // After in-app navigation, move focus to the new page's heading so screen readers announce it.
+    if (lastRoute.current === routeKey) return;
+    lastRoute.current = routeKey;
+    const h = mainRef.current?.querySelector<HTMLElement>('h1');
+    if (h) {
+      h.tabIndex = -1;
+      h.focus({ preventScroll: true });
+    }
+  }, [page, arg, isDetail, routeKey]);
 
   const back = useCallback(() => {
     if (window.history.length > 1) window.history.back();
@@ -76,8 +86,11 @@ export default function App() {
 
   return (
     <div className={`app ${wide ? 'wide' : 'narrow'} ${mobileMap ? 'map-mode' : ''}`}>
+      <a href="#main" className="skip" onClick={(e) => (e.preventDefault(), mainRef.current?.focus())}>
+        Skip to content
+      </a>
       <header className="topbar">
-        <a href="#/" className="brand" aria-label="Nook home">
+        <a href="#/" className="brand">
           <Logo />
           <span className="brand-text">
             <span className="brand-name">nook</span>
@@ -112,7 +125,7 @@ export default function App() {
         </nav>
       )}
 
-      <main ref={mainRef} className="main" id="main">
+      <main ref={mainRef} className="main" id="main" tabIndex={-1}>
         {!profileSet && !isDetail && page !== 'about' && !mobileMap && (
           <div className="banner">
             <span>Postgrad, or registered with the Disability Service? Unlock the spaces only you can use.</span>
