@@ -137,3 +137,35 @@ What the diary tells us about his battalion's life, Sep 1917 – Dec 1918 (all i
 
 Because he was part of this battalion with the Star (1914–15) and the British War and Victory medals, these were the events of his war.
 Next diaries to read, in priority order: WO 95/5209/7 (1919–1920, includes the 1920 Iraq revolt), WO 95/5195/6 and /7 (1915–1917).
+
+## War diary WO 95/5209/7 read in full (Jan 1919 – Oct 1920), 11 Dec 2026
+
+The family downloaded this 118-page diary from The National Archives; every page was read.
+
+**Result: "Mannu Shinde" / No. 2966 does not appear, and neither does any "Sinde"/"Scinde".**
+In this diary *no* Indian soldier below officer rank is named at all, not even the men killed in 1920
+(only counts such as "2 I.O.R.s killed"). Only British officers and a court-martial (Mar 1919) are named.
+June 1919, May 1920 and June 1920 are missing from the file.
+
+What it tells us about his battalion after the war (all in Iraq):
+- Jan–Feb 1919, Tekrit: Wauchope's lecture on "the great gallantry which the Regiment displayed"; the 116th Mahrattas
+  congratulated them, and Lt-Col Wintle replied that it was "in the nature of the man of the Mahrattas Country".
+  Maj-Gen Leslie, farewell 16 Feb 1919: "On Oct 29th your steadfastness undoubtedly won the battle. I have always thought well of Mahrattas."
+- Mar 1919: moved to Makina near Basra. 18 Mar 1919: **demobilisation begins**; men leave for "return to India on discharge".
+- Apr 1919 – Oct 1920: garrison of Samawa on the Euphrates (Army of Occupation). Holidays recorded for Makar Sankrant, Holi,
+  Rang Panchami, Gudhi Padwa, Ram Navami, Ashadhi Ekadashi, Nag Panchami, Narali Purnima, Ganesh Chaturthi, Gauri Puja,
+  Dasara, Diwali, Kartik Ekadashi, Mahashivratri. Platoons were by community (19 Jul 1919 hockey final: Deccani No.15 beat Konkani No.10).
+- **28–30 Oct 1919: three-day holiday "in Commemoration of the good work done by the regiment at the Battle of SHARQAT 1918"**, sports, and a play by the Hindus.
+- Leave parties home to India: 128 men (19 Nov 1919), 57 men (2 Apr 1920), etc.
+- 17 Jan 1920: all leave and demobilisation stopped; **6 Mar 1920 reopened; 9 Mar 1920: 1 Indian officer and 142 men sent to India for demobilisation.**
+- 1920 Iraq revolt: 2 Jul 1920 fight at Barbuti bridge (3 killed, 4 wounded); Rumaitha besieged (July) with C Company inside;
+  **siege of Samawa, 28 Aug – 14 Oct 1920**. On 3 Sep 1920 an armoured train was overrun while the railway camp was evacuated
+  (2 killed, 5 wounded of the 114th). Half rations; wounded men manned Lewis guns. Relieved 14 Oct 1920: "The siege was over."
+- 18–20 Oct 1920: to Makina, Basra. The regimental depot was at **Belgaum** (copy of the Nov 1920 memo).
+
+**What this means for Mannu Shinde:** a sepoy who already had the 1914–15 Star had served since 1915 or earlier, so he was
+among the long-service men most likely to be **sent home on demobilisation between March 1919 and March 1920.**
+If he had stayed, he might also have been at the siege of Samawa in 1920 (that would have earned the General Service Medal
+with clasp "Iraq"; the family has no such medal, which fits his going home before mid-1920).
+Diaries read so far (Sep 1917 – Oct 1920) name him nowhere. Still unread: WO 95/5195/6 and /7 (1915–1917).
+The best remaining sources are the regiment's own records (MLI Regimental Centre, Belgaum) and his pension file.
