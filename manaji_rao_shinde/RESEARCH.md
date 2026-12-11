@@ -25,6 +25,22 @@
 - Conditions: 122°F in the shade in Baghdad in July 1917 (vol. IV); shade temperatures above 120°F (vol. III); frost at Kut in Feb 1916, and plagues of flies (vol. II).
 - Wikipedia: 38,842 deaths in the Mesopotamian campaign, 28,578 of them non-battle. The Indian Army was all volunteers: about 1.3 million volunteered, over 1 million served overseas and over 60,000 died. A sepoy was paid 11 rupees a month (UK National Archives education resource).
 
+## Family papers (scan shared 11 Dec 2026)
+- **Discharge certificate booklet** (bilingual English/Urdu; only pages 1, 2, 3, 8, 9 and 12 were scanned):
+  - Identity: No. **50698**, Sepoy **Manu Shinde**. Father: **Shiva Shinde**. Class: Hindu. "Tribe": Konkani Mahratta.
+  - Home: village Shirgaon, Post Office Shirgaon, Tehsil Chiplun, District Ratnagiri.
+  - Unit: discharged from the **5th Royal Battalion, 5th Mahratta Light Infantry**. Until 1922 this was the 117th Mahrattas, which got its "Royal" title for its service in Mesopotamia. The certificate was to be returned to the OC, 10th Battalion 5th Mahratta LI, Belgaum (the training battalion, formerly the 114th).
+  - Serial No. 8/B. Deferred pay Rs 173. Gratuity nil. Pension sanctioned: **Rs 5 a month**, under Pension Circular No. 39 dated 1.6.29.
+  - At discharge: height 5 ft 5¼ in; age 34 years 0 months 16 days. Marks: a mole on the left side of his chest, and a 1½-inch oval scar on the inside of his left forearm. Conduct and character: **"Exemplary"**.
+  - If discharge was around mid-1929, he was born about 1895. That fits a pre-war enlistment under the old regimental number 2066 on the 1914–15 Star.
+  - The link between "Manu Shinde 50698" and "Manaji Shinde 2066" is an inference, not a proof. The two numbers differ, presumably because of renumbering after the 1922 reorganisation. A service record would confirm it.
+- **Pension acknowledgement:** Sub-Treasury Officer, Chiplun, received PPO No. 26894 (TS 26894) from Smt. Parvatibai M. Shinde, for her pension to be paid by money order. The stamp reads Treasury Office, Ratnagiri. The document is undated.
+- **Death report**, Thane Municipal Corporation: Parvatibai Manaji Shinde, wife of Manaji, died 5 Jan 1999 at the Civil Hospital, Thane, aged 90. With it is a Thane cremation-ground wood receipt of the same date.
+- **Leads to follow:**
+  - The Maratha LI Records office, Belgaum, for No. 50698.
+  - PCDA (Pensions), Prayagraj, and Treasury Ratnagiri, for PPO 26894.
+  - The unscanned booklet pages 4–7 and 10–11, which should give the enlistment and discharge dates.
+
 ## Archive search (UK National Archives, WO 372 medal index cards)
 - I found cards for other Shindes of the 114th Mahrattas: Govind 4094, Babu 5346, Bapuji 5379, Dattu 5507.
 - I found **no card indexed for "Manaji Shinde"**. I also tried Shindhe, Sinde, Sindhe and Manajee. A card may exist under another spelling, or may not have been indexed.
