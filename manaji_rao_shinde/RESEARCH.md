@@ -41,6 +41,14 @@
   - PCDA (Pensions), Prayagraj, and Treasury Ratnagiri, for PPO 26894.
   - The unscanned booklet pages 4–7 and 10–11, which should give the enlistment and discharge dates.
 
+## His medal card (UK National Archives WO 372/13/107793, downloaded by the family 11 Dec 2026)
+- Card: **MANNU SINDE**, 114th Mahrattas, Sepoy, Regtl. No. **2960**.
+- Medal entry: **General Service Medal with clasp "Iraq"**. Roll: GSM/India/25/3, page 33.
+- The Iraq clasp covers service in Iraq between 10 Dec 1919 and 17 Nov 1920, the period of the 1920 Iraqi revolt. So he stayed in Iraq after the war ended (Wikipedia: General Service Medal (1918)).
+- Identity: the family confirms that Mannu Shinde is the British form of the family name Manaji Shinde.
+- Number: the 1914–15 Star, enlarged, reads "2966 SEP. MANNU SHINDE. 114 MAHRATTAS." The card has 2960. Same regiment and name, so it is the same man; one of the two numbers is a clerk's or engraver's slip. (Episodes 1 and 2 wrongly said "2066" and read the engraving as "Manaji".)
+- His full medal entitlement would have been the 1914–15 Star, British War Medal and Victory Medal, plus the GSM (Iraq). The family has the Star and the Victory Medal. The silver British War Medal and the silver GSM with its Iraq clasp may still be somewhere in the family.
+
 ## Archive search (UK National Archives, WO 372 medal index cards)
 - I found cards for other Shindes of the 114th Mahrattas: Govind 4094, Babu 5346, Bapuji 5379, Dattu 5507.
 - I found **no card indexed for "Manaji Shinde"**. I also tried Shindhe, Sinde, Sindhe and Manajee. A card may exist under another spelling, or may not have been indexed.
