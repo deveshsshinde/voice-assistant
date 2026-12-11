@@ -163,9 +163,11 @@ What it tells us about his battalion after the war (all in Iraq):
   (2 killed, 5 wounded of the 114th). Half rations; wounded men manned Lewis guns. Relieved 14 Oct 1920: "The siege was over."
 - 18–20 Oct 1920: to Makina, Basra. The regimental depot was at **Belgaum** (copy of the Nov 1920 memo).
 
-**What this means for Mannu Shinde:** a sepoy who already had the 1914–15 Star had served since 1915 or earlier, so he was
-among the long-service men most likely to be **sent home on demobilisation between March 1919 and March 1920.**
-If he had stayed, he might also have been at the siege of Samawa in 1920 (that would have earned the General Service Medal
-with clasp "Iraq"; the family has no such medal, which fits his going home before mid-1920).
+**What this means for Mannu Shinde (corrected):** his medal card (WO 372/13/107793) lists the **General Service Medal
+with clasp "Iraq"** (service 10 Dec 1919 – 17 Nov 1920), and his discharge certificate shows he served on until about 1929.
+So he was **not** demobilised in 1919–20. Throughout the Iraq-clasp period the 114th was at Samawa, with detachments at
+Rumaitha and Diwaniyah, so he was almost certainly with the battalion in the 1920 revolt, most probably inside the
+**siege of Samawa (28 Aug – 14 Oct 1920)** or with C Company at the Rumaitha siege (July 1920). The diary names no sepoys,
+so which of these cannot be confirmed from it.
 Diaries read so far (Sep 1917 – Oct 1920) name him nowhere. Still unread: WO 95/5195/6 and /7 (1915–1917).
 The best remaining sources are the regiment's own records (MLI Regimental Centre, Belgaum) and his pension file.
