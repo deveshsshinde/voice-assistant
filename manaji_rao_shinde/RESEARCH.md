@@ -49,6 +49,51 @@
 - Number: the 1914–15 Star, enlarged, reads "2966 SEP. MANNU SHINDE. 114 MAHRATTAS." The card has 2960. Same regiment and name, so it is the same man; one of the two numbers is a clerk's or engraver's slip. (Episodes 1 and 2 wrongly said "2066" and read the engraving as "Manaji".)
 - His full medal entitlement would have been the 1914–15 Star, British War Medal and Victory Medal, plus the GSM (Iraq). The family has the Star and the Victory Medal. The silver British War Medal and the silver GSM with its Iraq clasp may still be somewhere in the family.
 
+## Deep research, 11 Dec 2026
+### 1920: the Iraq uprising (his GSM "Iraq" clasp)
+Source: Lt-Gen Sir Aylmer Haldane, *The Insurrection in Mesopotamia, 1920* (1922), on archive.org.
+- 1 July 1920, the first days of the revolt: a reconnaissance train from Samawah, "manned by a few sepoys of the 114th Mahrattas", fought its way back through insurgents.
+- **Rumaithah siege, July 1920:**
+  - Two platoons of the 114th (56 rifles) arrived by rail on 1 July. A company came from Diwaniyah on 2 July, bringing the garrison to 140 rifles.
+  - They held the two khans and then the Political Serai, and "fought their way" 120 yards along a walled road into the Serai.
+  - Two platoons of the 114th covered a food raid that gathered twelve days' rations.
+  - The garrison was relieved around 20 July.
+- **Samawah siege, July–October 1920:**
+  - Two and a half companies of the 114th were the garrison. Including attached troops it numbered 670, commanded by Major A. S. Hay, attached to the 1/114th.
+  - Early September: 200 rifles of the 114th covered the evacuation of the station post and the disabled armoured train. Several thousand Arabs rushed the train. Capt. E. S. Storey-Cooper, 114th, won the Military Cross for the steady withdrawal.
+  - Relief column: 1½ companies of the 114th were brought from Hillah "to share in the relief of their invested comrades". Samawah was relieved on 14 Oct 1920.
+- Also: the advanced guard at the Shurufah action (two and a half companies of the 114th and 1/116th). On 22 Oct 1920 the 114th was ordered from the lower Euphrates to Baghdad.
+
+### 1916–1918 (Moberly, official history)
+- Dec 1915: en route from Qurna to Akaika, with one company at Qurna.
+- 1916–17: the battalion (less half) at Akaika on the Euphrates. The other half at Junction Camp and Suq ash Shuyukh.
+- 28 Oct 1918: marched on the Jabal Khanuqa flank towards Sharqat.
+
+### 1921–1929: where his battalions were (Indian Army Lists, archive.org)
+- April 1921: the 114th Mahrattas was at Belgaum. Composition: "2 companies of Konkani Mahrattas, 1 of Dekhani Mahrattas, 1 of Dekhani Musalmans". He was a Konkani Mahratta, so he was in one of the first two.
+- 5th Royal Battalion, 5th MLI (ex-117th, given the "Royal" title in 1921): Loralai, Baluchistan, in April 1927. It arrived at Quetta on 5 Mar 1928 and was still there in April 1929. So his 1929 discharge was most likely from Quetta.
+
+### Records that name him or his unit
+- TNA WO 372/13/107793: his medal card (found).
+- The 114th Mahrattas war diaries at TNA, all digitised:
+  - WO 95/5195/6 (Dec 1915–Aug 1916)
+  - WO 95/5195/7 (Sep 1916–Aug 1917)
+  - WO 95/5209/6 (Sep 1917–Dec 1918)
+  - WO 95/5209/7 (Jan 1919–Oct 1920)
+- Checked, without finding him (none of these was expected to list him):
+  - "List of Honours awarded to the Indian Army 1914–1921" (Indian War Memorial Committee, 1931).
+  - Indian Army Lists (officers only).
+  - Web searches for Mannu Sinde/Shinde.
+- Not reachable from this session:
+  - IWM "Lives of the First World War" (likely has a page built from his card).
+  - CWGC, which only matters for relatives from Shirgaon who died.
+
+### Home district context (Bombay Gazetteer vol. X, Ratnagiri, 1880)
+- "No caste supplying the Bombay army with so many recruits as the Ratnagiri Marathas."
+- About Rs 4,50,000 a year was paid to military pensioners in the district.
+- Ratnagiri sepoys "invest their savings in ornaments".
+- Shirgaon had a travellers' rest-house (dharmashala) in the Chiplun sub-division.
+
 ## Archive search (UK National Archives, WO 372 medal index cards)
 - I found cards for other Shindes of the 114th Mahrattas: Govind 4094, Babu 5346, Bapuji 5379, Dattu 5507.
 - I found **no card indexed for "Manaji Shinde"**. I also tried Shindhe, Sinde, Sindhe and Manajee. A card may exist under another spelling, or may not have been indexed.
