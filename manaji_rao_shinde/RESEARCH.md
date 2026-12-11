@@ -107,3 +107,33 @@ Source: Lt-Gen Sir Aylmer Haldane, *The Insurrection in Mesopotamia, 1920* (1922
 5. FIBIS wiki, 114th Mahrattas (cites A. R. Solly, *Chronology of the 114th Mahrattas*, 1926). Seen through search summaries only.
 6. ThePrint/ANI, Sharqat Day report, Oct 2022. Seen through search summaries only.
 7. Images from Wikimedia Commons (public domain): the Lovett painting (1911), Indian troops in Baghdad (1917, NAM) and Indian Army on a train (1916).
+
+
+## War diary WO 95/5209/6 read in full (Sep 1917 – Dec 1918), 11 Dec 2026
+
+The family downloaded the 140-page diary from The National Archives; every page was read.
+
+**Result: "Mannu Shinde" / No. 2966 does not appear by name.** The diary names only officers, award winners,
+court-martialled men and battle casualties. Because he is absent from all three casualty appendices
+(D: 26 Oct 1918; F: 28 and 29 Oct 1918) and from the award lists, the most likely reading is that he
+came through Sharqat unhurt, or was not in the firing line (sick, on leave, or with transport) that week.
+
+**Important clue for future searches:** the battalion's clerks spelled Shinde as **"Sinde"**
+(e.g. 4136 Sepoy Laxman Sinde, killed 26/10/18; 2824 Sepoy Gulabrao Sinde, killed 28/10/18;
+3892 Atmaram Sinde, 2437 Ganpat Sinde, 3830 Mahadu Sinde, wounded) and once "Scinde".
+Search for **"Mannu Sinde"**, "Manu Sinde" and "Scinde", as well as Shinde.
+
+What the diary tells us about his battalion's life, Sep 1917 – Dec 1918 (all in Mesopotamia, now Iraq):
+- Sep 1917: Amara → Kut → Baghdad by river steamer; strength 924 Indian ranks.
+- Oct–Nov 1917: holidays given for Pitru Paksha ("Pitre Mahal") and Diwali; Mahratta entertainment night; moved to Sadiyah.
+- Dec 1917 – Feb 1918: Kubbej on the Adhaim river; Turkish aeroplane bombed the camp; rations by goofah (round boat); steel helmets and gas masks issued.
+- 10 Mar 1918: "the KONKANIS gave a nautch" for a Hindu holiday (Mahashivratri). Konkani platoons were "much overstrength" (17 Sep 1918): the Konkan men were the core of the battalion.
+- Apr–Sep 1918: Samarra; up to 400 men a day building the Samarra–Tekrit railway at 116–119°F; leave parties of ~30 men sent home to India for a month.
+- Jul–Aug 1918: "Bombay fever" (the 1918 influenza) brought back by leave men; ~290 of ~570 men sick at once; segregation camp.
+- 26–30 Oct 1918, Battle of Sharqat (last battle of the Mesopotamian campaign): heavy shell and machine-gun fire at Fat-ha (26th), Jabal Khanuqah (28th), and the main attack on 29th, when the 114th broke a Turkish bayonet counter-attack. 30 Oct: the Turkish army surrendered (920 prisoners to the battalion). Capt Reed and Subadar-Major Mahadeorao Khanvilkar Bahadur killed.
+  Brigadier Wauchope: the 114th "held their ground and by so doing won the battle."
+- Nov 1918: clearing the battlefield, escorting 2,000+ prisoners, railway work; 17 Nov armistice holiday.
+- Dec 1918: Saladin Camp near Tekrit; Divisional ceremonial parade 10 Dec where awards were presented; Christmas holidays.
+
+Because he was part of this battalion with the Star (1914–15) and the British War and Victory medals, these were the events of his war.
+Next diaries to read, in priority order: WO 95/5209/7 (1919–1920, includes the 1920 Iraq revolt), WO 95/5195/6 and /7 (1915–1917).
