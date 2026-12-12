@@ -172,3 +172,12 @@ Rumaitha and Diwaniyah, so he was almost certainly with the battalion in the 192
 so which of these cannot be confirmed from it.
 Diaries read so far (Sep 1917 – Oct 1920) name him nowhere. Still unread: WO 95/5195/6 and /7 (1915–1917).
 The best remaining sources are the regiment's own records (MLI Regimental Centre, Belgaum) and his pension file.
+
+## His officers in 1929 (Indian Army List, April and July 1929)
+Sources: Indian Army List April 1929 (archive.org in.ernet.dli.2015.278904) and July 1929 (in.ernet.dli.2015.284995), 5th Mahratta Light Infantry pages (p. 581 in July). Read from the OCR text, so some letters are uncertain.
+- **5th Royal Battalion, 5th Mahratta LI** (late 117th Royal Mahrattas): "Quetta — Arrived 8 Mar. 28 from Loralai". This matches the Loralai 1927 to Quetta 1928–29 moves.
+- **Commandant: Lt-Col E. G. Hall, C.I.E., p.s.c.** He had been commandant since about mid-1926 and was a Lt-Col from 7 May 1926. The April list shows him on leave out of India until 24 Oct 1929.
+- **Second-in-command: Bt Lt-Col K. F. Franks, D.S.O., p.s.c.**, shown in April 1929 as **Officiating Commandant**. CWGC identifies him as Col Kendal Ferguson Franks, 5th Mahratta LI, who died 24 Dec 1944 aged 58.
+- **Subadar-Major** (the senior Indian officer): **Marutirao Kadam**.
+- The discharge papers were to go back to the 10th (training) Battalion at Belgaum. Its commandant was Lt-Col E. J. H. Haughton, D.S.O., appointed 2 Mar 1929.
+- Inference: the pension circular is dated 1 June 1929, so he was discharged around mid-1929. Hall was on leave then, so the "Exemplary" written "in handwriting of O.C." was probably by Franks as officiating commandant. That is not certain: the booklet's signature pages were not scanned.
