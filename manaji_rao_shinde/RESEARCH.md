@@ -36,6 +36,7 @@
   - The link between "Manu Shinde 50698" and "Manaji Shinde 2066" is an inference, not a proof. The two numbers differ, presumably because of renumbering after the 1922 reorganisation. A service record would confirm it.
 - **Pension acknowledgement:** Sub-Treasury Officer, Chiplun, received PPO No. 26894 (TS 26894) from Smt. Parvatibai M. Shinde, for her pension to be paid by money order. The stamp reads Treasury Office, Ratnagiri. The document is undated.
 - **Death report**, Thane Municipal Corporation: Parvatibai Manaji Shinde, wife of Manaji, died 5 Jan 1999 at the Civil Hospital, Thane, aged 90. With it is a Thane cremation-ground wood receipt of the same date.
+- **Family confirmation (12 Dec 2026):** the great-grandson confirms that Parvatibai was grandad's mother. Grandad is Manaji's son, who was 13 when his father died. So the widow's pension (PPO 26894) was his mother's.
 - **Leads to follow:**
   - The Maratha LI Records office, Belgaum, for No. 50698.
   - PCDA (Pensions), Prayagraj, and Treasury Ratnagiri, for PPO 26894.
